@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MindFlux Studio</title>
+  <meta name="description" content="Privacy Policy for MindFlux Studio mobile brain-training games, covering information collection, analytics, advertising, data retention, and children's privacy." />
+  <meta name="theme-color" content="#0B1020" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mindflux.studio/privacy.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="MindFlux Studio" />
+  <meta property="og:title" content="Privacy Policy — MindFlux Studio" />
+  <meta property="og:description" content="How MindFlux Studio collects, uses, and protects your information across our mobile games." />
+  <meta property="og:url" content="https://mindflux.studio/privacy.html" />
+  <meta property="og:image" content="https://mindflux.studio/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <style>
+    :root {
+      --bg: #0B1020;
+      --primary: #6366F1;
+      --secondary: #8B5CF6;
+      --accent: #22D3EE;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --maxw: 820px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(55% 45% at 12% 0%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(45% 40% at 90% 5%, rgba(139, 92, 246, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ::selection { background: rgba(99, 102, 241, 0.35); color: #fff; }
+
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 16, 32, 0.72);
+      border-bottom: 1px solid var(--surface-border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      width: 30px; height: 30px; display: block; object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.35));
+    }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .back-link { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .back-link:hover { color: var(--text); text-decoration: none; }
+
+    /* ---------- Language switcher ---------- */
+    .lang-switch { position: relative; }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      color: var(--text); cursor: pointer;
+      padding: 8px 11px; border-radius: 11px;
+      background: var(--surface); border: 1px solid var(--surface-border);
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .lang-btn:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.18); }
+    .lang-btn .globe { width: 16px; height: 16px; }
+    .lang-btn .chev { width: 12px; height: 12px; opacity: 0.7; transition: transform 0.2s var(--ease); }
+    .lang-switch.open .lang-btn .chev { transform: rotate(180deg); }
+    .lang-menu {
+      position: absolute; top: calc(100% + 8px); right: 0;
+      min-width: 168px; list-style: none; margin: 0; padding: 6px;
+      background: rgba(17, 24, 44, 0.94);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--surface-border); border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s var(--ease);
+      z-index: 200;
+    }
+    .lang-switch.open .lang-menu { opacity: 1; visibility: visible; transform: none; }
+    .lang-menu li {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 9px;
+      font-size: 0.9rem; font-weight: 500; color: var(--muted);
+      cursor: pointer; transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+    .lang-menu li:hover { background: var(--surface-hover); color: var(--text); }
+    .lang-menu li[aria-selected="true"] { color: var(--text); }
+    .lang-menu li .tick { width: 15px; height: 15px; opacity: 0; color: var(--accent); flex: 0 0 auto; }
+    .lang-menu li[aria-selected="true"] .tick { opacity: 1; }
+
+    .doc { padding: 64px 0 96px; }
+    .doc-head { margin-bottom: 48px; }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+      background: linear-gradient(120deg, var(--text), var(--muted));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+      margin-bottom: 14px;
+    }
+    .updated {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.88rem; color: var(--muted);
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--surface-border);
+    }
+    .intro { color: var(--muted); margin-top: 24px; font-size: 1.02rem; }
+
+    .toc {
+      margin: 40px 0;
+      padding: 24px 28px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+    }
+    .toc h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
+    .toc ol { list-style: none; counter-reset: toc; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+    .toc li { counter-increment: toc; font-size: 0.94rem; }
+    .toc li a { color: var(--muted); }
+    .toc li a::before { content: counter(toc) ". "; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .toc li a:hover { color: var(--text); text-decoration: none; }
+
+    section.clause { margin-top: 44px; scroll-margin-top: 84px; }
+    section.clause h2 {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px;
+      display: flex; align-items: baseline; gap: 12px;
+    }
+    section.clause h2 .n { color: var(--accent); font-size: 0.95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    section.clause h3 { font-size: 1.02rem; font-weight: 600; margin: 22px 0 8px; color: var(--text); }
+    section.clause p { color: var(--muted); margin-bottom: 14px; }
+    section.clause ul { list-style: none; margin: 0 0 16px; display: grid; gap: 10px; }
+    section.clause ul li { color: var(--muted); padding-left: 26px; position: relative; }
+    section.clause ul li::before {
+      content: ""; position: absolute; left: 4px; top: 11px; width: 7px; height: 7px; border-radius: 2px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+    section.clause strong { color: var(--text); font-weight: 600; }
+
+    .callout {
+      margin: 24px 0; padding: 18px 22px; border-radius: 14px;
+      background: rgba(34, 211, 238, 0.06); border: 1px solid rgba(34, 211, 238, 0.22);
+      color: var(--muted); font-size: 0.95rem;
+    }
+
+    footer { border-top: 1px solid var(--surface-border); padding: 40px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--text); text-decoration: none; }
+    .footer-copy { color: var(--muted); font-size: 0.86rem; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (max-width: 560px) {
+      .toc ol { grid-template-columns: 1fr; }
+      .container { padding: 0 18px; }
+      .back-link span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img class="logo" src="favicon.png" width="30" height="30" alt="" aria-hidden="true" />
+        MindFlux Studio
+      </a>
+      <div class="nav-right">
+        <a class="back-link" href="index.html">← <span data-i18n="back_home">Back to home</span></a>
+        <div class="lang-switch" id="langSwitch">
+          <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+            <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            <span id="langCurrent">EN</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language">
+            <li role="option" data-lang="en" aria-selected="true">English <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li>
+            <li role="option" data-lang="vi" aria-selected="false">Tiếng Việt <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container">
+      <div class="doc-head">
+        <span class="eyebrow" data-i18n="legal_eyebrow">Legal</span>
+        <h1 data-i18n="doc_title">Privacy Policy</h1>
+        <div class="updated">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span data-i18n="updated_label">Last updated:</span> <strong style="color:var(--text);font-weight:600;">[Last Updated Date]</strong>
+        </div>
+        <p class="intro" data-i18n="intro">This Privacy Policy explains how MindFlux Studio ("MindFlux Studio", "we", "us", or "our") collects, uses, discloses, and safeguards your information when you download, install, or use our mobile games and related applications (collectively, the "Apps"), including titles distributed through the Google Play Store. By using our Apps, you agree to the collection and use of information in accordance with this Policy.</p>
+      </div>
+
+      <nav class="toc" aria-label="Table of contents">
+        <h2 data-i18n="toc_title">Contents</h2>
+        <ol>
+          <li><a href="#collection" data-i18n="toc1">Information We Collect</a></li>
+          <li><a href="#use" data-i18n="toc2">How We Use Information</a></li>
+          <li><a href="#analytics" data-i18n="toc3">Analytics</a></li>
+          <li><a href="#advertising" data-i18n="toc4">Advertising</a></li>
+          <li><a href="#third-parties" data-i18n="toc5">Third-Party Services</a></li>
+          <li><a href="#retention" data-i18n="toc6">Data Retention</a></li>
+          <li><a href="#children" data-i18n="toc7">Children's Privacy</a></li>
+          <li><a href="#rights" data-i18n="toc8">Your Rights & Choices</a></li>
+          <li><a href="#security" data-i18n="toc9">Security</a></li>
+          <li><a href="#changes" data-i18n="toc10">Changes to This Policy</a></li>
+          <li><a href="#contact" data-i18n="toc11">Contact Us</a></li>
+        </ol>
+      </nav>
+
+      <section class="clause" id="collection" data-i18n="sec_collection">
+        <h2><span class="n">01</span> Information We Collect</h2>
+        <p>We aim to collect as little personal information as possible. Depending on how you interact with our Apps, we may collect the following categories of information:</p>
+        <h3>Information you provide</h3>
+        <ul>
+          <li><strong>Support and contact data.</strong> If you email us or submit feedback, we receive your email address and the contents of your message.</li>
+        </ul>
+        <h3>Information collected automatically</h3>
+        <ul>
+          <li><strong>Device and technical data.</strong> Device model, operating system version, language and region settings, and unique device or advertising identifiers.</li>
+          <li><strong>Usage data.</strong> In-app events such as levels started or completed, features used, session length, and crash or performance diagnostics.</li>
+          <li><strong>Approximate location.</strong> General region inferred from your IP address (we do not collect precise GPS location).</li>
+        </ul>
+        <p>We do not require you to create an account, and we do not knowingly collect sensitive personal information such as financial account details, health data, or precise geolocation.</p>
+      </section>
+
+      <section class="clause" id="use" data-i18n="sec_use">
+        <h2><span class="n">02</span> How We Use Information</h2>
+        <p>We use the information we collect for the following purposes:</p>
+        <ul>
+          <li>To operate, maintain, and provide the features of our Apps;</li>
+          <li>To understand how players use our Apps so we can improve gameplay, performance, and design;</li>
+          <li>To diagnose technical problems, monitor stability, and prevent fraud or abuse;</li>
+          <li>To display advertising that helps us offer games free of charge;</li>
+          <li>To respond to your inquiries and provide customer support; and</li>
+          <li>To comply with applicable legal obligations.</li>
+        </ul>
+      </section>
+
+      <section class="clause" id="analytics" data-i18n="sec_analytics">
+        <h2><span class="n">03</span> Analytics</h2>
+        <p>We use analytics tools to understand player behavior in aggregate and to improve our Apps. Our Apps are expected to use <strong>Google Play Services</strong> and <strong>Firebase Analytics</strong>, provided by Google LLC.</p>
+        <p>These services collect information such as app usage events, device identifiers, and crash diagnostics. This data is processed to generate reports on app activity and engagement. The information is generally used in an aggregated or pseudonymized form and helps us decide which features to refine or add. You can learn more about how Google collects and processes data at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+      </section>
+
+      <section class="clause" id="advertising" data-i18n="sec_advertising">
+        <h2><span class="n">04</span> Advertising</h2>
+        <p>Our Apps may be supported by advertising. We expect to use <strong>Google AdMob</strong> to serve ads within our games. Advertising partners may use device and advertising identifiers and similar technologies to deliver, measure, and improve the relevance of ads.</p>
+        <p>Depending on your settings and region, you may see personalized or non-personalized advertising. You can control ad personalization through your device settings:</p>
+        <ul>
+          <li><strong>Android:</strong> Settings → Google → Ads, where you can reset or delete your advertising ID and opt out of personalized ads.</li>
+        </ul>
+        <p>For more information about how Google uses data when you use partners' apps, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a> and the AdMob policies at <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">support.google.com/admob</a>.</p>
+      </section>
+
+      <section class="clause" id="third-parties" data-i18n="sec_third">
+        <h2><span class="n">05</span> Third-Party Services</h2>
+        <p>We rely on trusted third-party service providers to deliver and improve our Apps. These providers process information on our behalf and under their own privacy policies. They currently include, or are expected to include:</p>
+        <ul>
+          <li><strong>Google Play Services</strong> — core platform services and app distribution;</li>
+          <li><strong>Firebase Analytics</strong> (Google) — usage analytics and crash reporting;</li>
+          <li><strong>Google AdMob</strong> (Google) — in-app advertising.</li>
+        </ul>
+        <p>We do not sell your personal information. We may share information with these providers only as necessary to operate our Apps, or when required to comply with the law, enforce our terms, or protect the rights, safety, and property of our players or MindFlux Studio.</p>
+      </section>
+
+      <section class="clause" id="retention" data-i18n="sec_retention">
+        <h2><span class="n">06</span> Data Retention</h2>
+        <p>We retain information only for as long as necessary to fulfill the purposes described in this Policy, including providing our Apps, complying with legal obligations, resolving disputes, and enforcing our agreements.</p>
+        <p>Analytics and advertising data are retained according to the retention settings and policies of the relevant third-party providers. Aggregated or de-identified data, which cannot reasonably be used to identify you, may be retained for longer periods. When information is no longer needed, we take reasonable steps to delete or anonymize it.</p>
+      </section>
+
+      <section class="clause" id="children" data-i18n="sec_children">
+        <h2><span class="n">07</span> Children's Privacy</h2>
+        <p>Our Apps are intended for a general audience and are not directed to children under the age of 13 (or the equivalent minimum age in your jurisdiction). We do not knowingly collect personal information from children.</p>
+        <div class="callout">
+          If you believe that a child has provided us with personal information, please contact us at <a href="mailto:mono.workplace@gmail.com">mono.workplace@gmail.com</a> and we will take reasonable steps to delete such information promptly.
+        </div>
+        <p>Where our Apps are offered in Google Play's family or child-directed programs, we will configure analytics and advertising in line with applicable requirements, including limits on data collection and the use of non-personalized advertising.</p>
+      </section>
+
+      <section class="clause" id="rights" data-i18n="sec_rights">
+        <h2><span class="n">08</span> Your Rights & Choices</h2>
+        <p>Depending on where you live, you may have certain rights regarding your personal information, including the right to access, correct, delete, or restrict its processing, and to object to certain uses. To exercise these rights, contact us using the details below.</p>
+        <ul>
+          <li>You can reset or limit your advertising identifier through your device settings;</li>
+          <li>You can opt out of personalized advertising as described in the Advertising section; and</li>
+          <li>You can uninstall our Apps at any time to stop further automatic data collection.</li>
+        </ul>
+      </section>
+
+      <section class="clause" id="security" data-i18n="sec_security">
+        <h2><span class="n">09</span> Security</h2>
+        <p>We take the security of your information seriously and use reasonable administrative, technical, and organizational measures designed to protect it against unauthorized access, loss, misuse, or alteration. Data transmitted between our Apps and third-party services is generally protected using encryption in transit.</p>
+        <p>However, no method of transmission over the Internet or method of electronic storage is completely secure. While we strive to protect your information, we cannot guarantee its absolute security.</p>
+      </section>
+
+      <section class="clause" id="changes" data-i18n="sec_changes">
+        <h2><span class="n">10</span> Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time to reflect changes in our practices, our Apps, or legal requirements. When we make material changes, we will update the "Last updated" date at the top of this page and, where appropriate, provide additional notice within our Apps. We encourage you to review this Policy periodically.</p>
+      </section>
+
+      <section class="clause" id="contact" data-i18n="sec_contact">
+        <h2><span class="n">11</span> Contact Us</h2>
+        <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+        <ul>
+          <li><strong>MindFlux Studio</strong></li>
+          <li>Email: <a href="mailto:mono.workplace@gmail.com">mono.workplace@gmail.com</a></li>
+          <li>Website: <a href="https://mindflux.studio">mindflux.studio</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">© <span id="year">2026</span> MindFlux Studio. <span data-i18n="footer_rights">All rights reserved.</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html" data-i18n="footer_home">Home</a></li>
+        <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+        <li><a href="terms.html" data-i18n="footer_terms">Terms of Service</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- i18n: English captured from DOM, Vietnamese overrides below ----------
+    const VI = {
+      __title: "Chính sách bảo mật — MindFlux Studio",
+      __desc: "Chính sách Bảo mật của MindFlux Studio cho các trò chơi rèn luyện trí não trên di động, bao gồm thu thập thông tin, phân tích, quảng cáo, lưu trữ dữ liệu và quyền riêng tư của trẻ em.",
+      legal_eyebrow: "Pháp lý",
+      doc_title: "Chính sách bảo mật",
+      updated_label: "Cập nhật lần cuối:",
+      back_home: "Về trang chủ",
+      toc_title: "Mục lục",
+      toc1: "Thông tin chúng tôi thu thập",
+      toc2: "Cách chúng tôi sử dụng thông tin",
+      toc3: "Phân tích dữ liệu",
+      toc4: "Quảng cáo",
+      toc5: "Dịch vụ của bên thứ ba",
+      toc6: "Lưu trữ dữ liệu",
+      toc7: "Quyền riêng tư của trẻ em",
+      toc8: "Quyền và lựa chọn của bạn",
+      toc9: "Bảo mật",
+      toc10: "Thay đổi đối với Chính sách này",
+      toc11: "Liên hệ với chúng tôi",
+      footer_home: "Trang chủ",
+      footer_privacy: "Chính sách bảo mật",
+      footer_terms: "Điều khoản dịch vụ",
+      footer_rights: "Bảo lưu mọi quyền.",
+      intro: 'Chính sách Bảo mật này giải thích cách MindFlux Studio ("MindFlux Studio", "chúng tôi") thu thập, sử dụng, tiết lộ và bảo vệ thông tin của bạn khi bạn tải xuống, cài đặt hoặc sử dụng các trò chơi di động và ứng dụng liên quan của chúng tôi (gọi chung là "Ứng dụng"), bao gồm các tựa game được phân phối qua Google Play Store. Bằng việc sử dụng Ứng dụng của chúng tôi, bạn đồng ý với việc thu thập và sử dụng thông tin theo Chính sách này.',
+      sec_collection: `
+        <h2><span class="n">01</span> Thông tin chúng tôi thu thập</h2>
+        <p>Chúng tôi cố gắng thu thập càng ít thông tin cá nhân càng tốt. Tùy thuộc vào cách bạn tương tác với Ứng dụng, chúng tôi có thể thu thập các loại thông tin sau:</p>
+        <h3>Thông tin bạn cung cấp</h3>
+        <ul>
+          <li><strong>Dữ liệu hỗ trợ và liên hệ.</strong> Nếu bạn gửi email hoặc góp ý cho chúng tôi, chúng tôi sẽ nhận được địa chỉ email và nội dung tin nhắn của bạn.</li>
+        </ul>
+        <h3>Thông tin được thu thập tự động</h3>
+        <ul>
+          <li><strong>Dữ liệu thiết bị và kỹ thuật.</strong> Kiểu thiết bị, phiên bản hệ điều hành, cài đặt ngôn ngữ và khu vực, cùng các mã định danh thiết bị hoặc quảng cáo duy nhất.</li>
+          <li><strong>Dữ liệu sử dụng.</strong> Các sự kiện trong ứng dụng như màn chơi đã bắt đầu hoặc hoàn thành, tính năng được dùng, thời lượng phiên và chẩn đoán sự cố hoặc hiệu suất.</li>
+          <li><strong>Vị trí gần đúng.</strong> Khu vực chung được suy ra từ địa chỉ IP của bạn (chúng tôi không thu thập vị trí GPS chính xác).</li>
+        </ul>
+        <p>Chúng tôi không yêu cầu bạn tạo tài khoản và không cố ý thu thập thông tin cá nhân nhạy cảm như chi tiết tài khoản tài chính, dữ liệu sức khỏe hay vị trí địa lý chính xác.</p>`,
+      sec_use: `
+        <h2><span class="n">02</span> Cách chúng tôi sử dụng thông tin</h2>
+        <p>Chúng tôi sử dụng thông tin thu thập được cho các mục đích sau:</p>
+        <ul>
+          <li>Vận hành, duy trì và cung cấp các tính năng của Ứng dụng;</li>
+          <li>Hiểu cách người chơi sử dụng Ứng dụng để chúng tôi cải thiện lối chơi, hiệu suất và thiết kế;</li>
+          <li>Chẩn đoán sự cố kỹ thuật, theo dõi tính ổn định và ngăn chặn gian lận hoặc lạm dụng;</li>
+          <li>Hiển thị quảng cáo giúp chúng tôi cung cấp trò chơi miễn phí;</li>
+          <li>Phản hồi các thắc mắc của bạn và cung cấp hỗ trợ khách hàng; và</li>
+          <li>Tuân thủ các nghĩa vụ pháp lý hiện hành.</li>
+        </ul>`,
+      sec_analytics: `
+        <h2><span class="n">03</span> Phân tích dữ liệu</h2>
+        <p>Chúng tôi sử dụng các công cụ phân tích để hiểu hành vi người chơi ở mức tổng hợp và cải thiện Ứng dụng. Ứng dụng của chúng tôi dự kiến sử dụng <strong>Google Play Services</strong> và <strong>Firebase Analytics</strong>, do Google LLC cung cấp.</p>
+        <p>Các dịch vụ này thu thập thông tin như sự kiện sử dụng ứng dụng, mã định danh thiết bị và chẩn đoán sự cố. Dữ liệu này được xử lý để tạo báo cáo về hoạt động và mức độ tương tác của ứng dụng. Thông tin thường được sử dụng ở dạng tổng hợp hoặc ẩn danh và giúp chúng tôi quyết định nên tinh chỉnh hoặc bổ sung tính năng nào. Bạn có thể tìm hiểu thêm về cách Google thu thập và xử lý dữ liệu tại <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>`,
+      sec_advertising: `
+        <h2><span class="n">04</span> Quảng cáo</h2>
+        <p>Ứng dụng của chúng tôi có thể được hỗ trợ bằng quảng cáo. Chúng tôi dự kiến sử dụng <strong>Google AdMob</strong> để hiển thị quảng cáo trong các trò chơi. Các đối tác quảng cáo có thể sử dụng mã định danh thiết bị và quảng cáo cùng các công nghệ tương tự để phân phối, đo lường và cải thiện mức độ phù hợp của quảng cáo.</p>
+        <p>Tùy theo cài đặt và khu vực của bạn, bạn có thể thấy quảng cáo được cá nhân hóa hoặc không được cá nhân hóa. Bạn có thể kiểm soát việc cá nhân hóa quảng cáo thông qua cài đặt thiết bị:</p>
+        <ul>
+          <li><strong>Android:</strong> Cài đặt → Google → Quảng cáo, nơi bạn có thể đặt lại hoặc xóa mã quảng cáo và từ chối quảng cáo được cá nhân hóa.</li>
+        </ul>
+        <p>Để biết thêm về cách Google sử dụng dữ liệu khi bạn dùng ứng dụng của đối tác, hãy xem <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a> và chính sách AdMob tại <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">support.google.com/admob</a>.</p>`,
+      sec_third: `
+        <h2><span class="n">05</span> Dịch vụ của bên thứ ba</h2>
+        <p>Chúng tôi dựa vào các nhà cung cấp dịch vụ bên thứ ba đáng tin cậy để vận hành và cải thiện Ứng dụng. Các nhà cung cấp này xử lý thông tin thay mặt chúng tôi và theo chính sách bảo mật riêng của họ. Hiện tại, họ bao gồm hoặc dự kiến bao gồm:</p>
+        <ul>
+          <li><strong>Google Play Services</strong> — dịch vụ nền tảng cốt lõi và phân phối ứng dụng;</li>
+          <li><strong>Firebase Analytics</strong> (Google) — phân tích sử dụng và báo cáo sự cố;</li>
+          <li><strong>Google AdMob</strong> (Google) — quảng cáo trong ứng dụng.</li>
+        </ul>
+        <p>Chúng tôi không bán thông tin cá nhân của bạn. Chúng tôi chỉ chia sẻ thông tin với các nhà cung cấp này khi cần thiết để vận hành Ứng dụng, hoặc khi được pháp luật yêu cầu, để thực thi các điều khoản của chúng tôi, hoặc để bảo vệ quyền, sự an toàn và tài sản của người chơi hoặc của MindFlux Studio.</p>`,
+      sec_retention: `
+        <h2><span class="n">06</span> Lưu trữ dữ liệu</h2>
+        <p>Chúng tôi chỉ lưu giữ thông tin trong thời gian cần thiết để thực hiện các mục đích được mô tả trong Chính sách này, bao gồm việc cung cấp Ứng dụng, tuân thủ nghĩa vụ pháp lý, giải quyết tranh chấp và thực thi các thỏa thuận của chúng tôi.</p>
+        <p>Dữ liệu phân tích và quảng cáo được lưu giữ theo cài đặt và chính sách lưu trữ của các nhà cung cấp bên thứ ba liên quan. Dữ liệu tổng hợp hoặc đã ẩn danh, vốn không thể dùng để nhận dạng bạn một cách hợp lý, có thể được lưu giữ trong thời gian dài hơn. Khi thông tin không còn cần thiết, chúng tôi sẽ thực hiện các bước hợp lý để xóa hoặc ẩn danh hóa nó.</p>`,
+      sec_children: `
+        <h2><span class="n">07</span> Quyền riêng tư của trẻ em</h2>
+        <p>Ứng dụng của chúng tôi hướng đến đối tượng phổ thông và không nhắm đến trẻ em dưới 13 tuổi (hoặc độ tuổi tối thiểu tương đương theo quy định tại khu vực của bạn). Chúng tôi không cố ý thu thập thông tin cá nhân từ trẻ em.</p>
+        <div class="callout">
+          Nếu bạn cho rằng một trẻ em đã cung cấp thông tin cá nhân cho chúng tôi, vui lòng liên hệ <a href="mailto:mono.workplace@gmail.com">mono.workplace@gmail.com</a> và chúng tôi sẽ thực hiện các bước hợp lý để xóa thông tin đó kịp thời.
+        </div>
+        <p>Khi Ứng dụng của chúng tôi được cung cấp trong các chương trình dành cho gia đình hoặc hướng đến trẻ em của Google Play, chúng tôi sẽ cấu hình phân tích và quảng cáo phù hợp với các yêu cầu hiện hành, bao gồm giới hạn thu thập dữ liệu và việc sử dụng quảng cáo không được cá nhân hóa.</p>`,
+      sec_rights: `
+        <h2><span class="n">08</span> Quyền và lựa chọn của bạn</h2>
+        <p>Tùy thuộc vào nơi bạn sinh sống, bạn có thể có một số quyền nhất định đối với thông tin cá nhân của mình, bao gồm quyền truy cập, chỉnh sửa, xóa hoặc hạn chế việc xử lý, và phản đối một số mục đích sử dụng nhất định. Để thực hiện các quyền này, hãy liên hệ với chúng tôi theo thông tin bên dưới.</p>
+        <ul>
+          <li>Bạn có thể đặt lại hoặc giới hạn mã định danh quảng cáo thông qua cài đặt thiết bị;</li>
+          <li>Bạn có thể từ chối quảng cáo được cá nhân hóa như mô tả trong phần Quảng cáo; và</li>
+          <li>Bạn có thể gỡ cài đặt Ứng dụng bất cứ lúc nào để dừng việc thu thập dữ liệu tự động.</li>
+        </ul>`,
+      sec_security: `
+        <h2><span class="n">09</span> Bảo mật</h2>
+        <p>Chúng tôi xem trọng việc bảo mật thông tin của bạn và áp dụng các biện pháp quản lý, kỹ thuật và tổ chức hợp lý nhằm bảo vệ thông tin trước việc truy cập trái phép, mất mát, lạm dụng hoặc thay đổi. Dữ liệu truyền giữa Ứng dụng của chúng tôi và các dịch vụ bên thứ ba thường được bảo vệ bằng mã hóa khi truyền tải.</p>
+        <p>Tuy nhiên, không có phương thức truyền tải qua Internet hay phương thức lưu trữ điện tử nào là an toàn tuyệt đối. Dù chúng tôi nỗ lực bảo vệ thông tin của bạn, chúng tôi không thể đảm bảo an toàn tuyệt đối.</p>`,
+      sec_changes: `
+        <h2><span class="n">10</span> Thay đổi đối với Chính sách này</h2>
+        <p>Chúng tôi có thể cập nhật Chính sách Bảo mật này theo thời gian để phản ánh những thay đổi trong hoạt động, Ứng dụng hoặc yêu cầu pháp lý của chúng tôi. Khi có thay đổi quan trọng, chúng tôi sẽ cập nhật ngày "Cập nhật lần cuối" ở đầu trang này và, khi thích hợp, cung cấp thông báo bổ sung trong Ứng dụng. Chúng tôi khuyến khích bạn xem lại Chính sách này định kỳ.</p>`,
+      sec_contact: `
+        <h2><span class="n">11</span> Liên hệ với chúng tôi</h2>
+        <p>Nếu bạn có bất kỳ câu hỏi, lo ngại hoặc yêu cầu nào liên quan đến Chính sách Bảo mật này hoặc các thực tiễn dữ liệu của chúng tôi, vui lòng liên hệ:</p>
+        <ul>
+          <li><strong>MindFlux Studio</strong></li>
+          <li>Email: <a href="mailto:mono.workplace@gmail.com">mono.workplace@gmail.com</a></li>
+          <li>Website: <a href="https://mindflux.studio">mindflux.studio</a></li>
+        </ul>`
+    };
+
+    const SUPPORTED = ['en', 'vi'];
+    const LANG_LABEL = { en: 'EN', vi: 'VI' };
+    const baseEN = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { baseEN[el.getAttribute('data-i18n')] = el.innerHTML; });
+    const baseTitle = document.title;
+    const descMeta = document.querySelector('meta[name="description"]');
+    const baseDesc = descMeta ? descMeta.getAttribute('content') : '';
+
+    function applyLang(lang) {
+      if (!SUPPORTED.includes(lang)) lang = 'en';
+      const vi = lang === 'vi';
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        const val = vi ? (VI[k] != null ? VI[k] : baseEN[k]) : baseEN[k];
+        if (val != null) el.innerHTML = val;
+      });
+      document.title = vi && VI.__title ? VI.__title : baseTitle;
+      if (descMeta) descMeta.setAttribute('content', vi && VI.__desc ? VI.__desc : baseDesc);
+      const cur = document.getElementById('langCurrent');
+      if (cur) cur.textContent = LANG_LABEL[lang];
+      document.querySelectorAll('#langMenu li').forEach(li => {
+        li.setAttribute('aria-selected', li.getAttribute('data-lang') === lang ? 'true' : 'false');
+      });
+      try { localStorage.setItem('mf-lang', lang); } catch (e) {}
+    }
+
+    let initialLang = 'en';
+    try {
+      const stored = localStorage.getItem('mf-lang');
+      if (stored && SUPPORTED.includes(stored)) initialLang = stored;
+      else if ((navigator.language || '').toLowerCase().startsWith('vi')) initialLang = 'vi';
+    } catch (e) {}
+    applyLang(initialLang);
+
+    const langSwitch = document.getElementById('langSwitch');
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    function closeLangMenu() { langSwitch.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); }
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = langSwitch.classList.toggle('open');
+      langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    langMenu.querySelectorAll('li').forEach(li => {
+      li.addEventListener('click', () => { applyLang(li.getAttribute('data-lang')); closeLangMenu(); });
+    });
+    document.addEventListener('click', (e) => { if (!langSwitch.contains(e.target)) closeLangMenu(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLangMenu(); });
+  </script>
+</body>
+</html>

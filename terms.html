@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — MindFlux Studio</title>
+  <meta name="description" content="Terms of Service for MindFlux Studio mobile puzzle games on Android and future iOS applications, covering license, intellectual property, disclaimers, and liability." />
+  <meta name="theme-color" content="#0B1020" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mindflux.studio/terms.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="MindFlux Studio" />
+  <meta property="og:title" content="Terms of Service — MindFlux Studio" />
+  <meta property="og:description" content="The terms that govern your use of MindFlux Studio mobile games and applications." />
+  <meta property="og:url" content="https://mindflux.studio/terms.html" />
+  <meta property="og:image" content="https://mindflux.studio/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <style>
+    :root {
+      --bg: #0B1020;
+      --primary: #6366F1;
+      --secondary: #8B5CF6;
+      --accent: #22D3EE;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --maxw: 820px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(55% 45% at 12% 0%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(45% 40% at 90% 5%, rgba(139, 92, 246, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ::selection { background: rgba(99, 102, 241, 0.35); color: #fff; }
+
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 16, 32, 0.72);
+      border-bottom: 1px solid var(--surface-border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      width: 30px; height: 30px; display: block; object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.35));
+    }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .back-link { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .back-link:hover { color: var(--text); text-decoration: none; }
+
+    /* ---------- Language switcher ---------- */
+    .lang-switch { position: relative; }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      color: var(--text); cursor: pointer;
+      padding: 8px 11px; border-radius: 11px;
+      background: var(--surface); border: 1px solid var(--surface-border);
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .lang-btn:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.18); }
+    .lang-btn .globe { width: 16px; height: 16px; }
+    .lang-btn .chev { width: 12px; height: 12px; opacity: 0.7; transition: transform 0.2s var(--ease); }
+    .lang-switch.open .lang-btn .chev { transform: rotate(180deg); }
+    .lang-menu {
+      position: absolute; top: calc(100% + 8px); right: 0;
+      min-width: 168px; list-style: none; margin: 0; padding: 6px;
+      background: rgba(17, 24, 44, 0.94);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--surface-border); border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s var(--ease);
+      z-index: 200;
+    }
+    .lang-switch.open .lang-menu { opacity: 1; visibility: visible; transform: none; }
+    .lang-menu li {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 9px;
+      font-size: 0.9rem; font-weight: 500; color: var(--muted);
+      cursor: pointer; transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+    .lang-menu li:hover { background: var(--surface-hover); color: var(--text); }
+    .lang-menu li[aria-selected="true"] { color: var(--text); }
+    .lang-menu li .tick { width: 15px; height: 15px; opacity: 0; color: var(--accent); flex: 0 0 auto; }
+    .lang-menu li[aria-selected="true"] .tick { opacity: 1; }
+
+    .doc { padding: 64px 0 96px; }
+    .doc-head { margin-bottom: 48px; }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+      background: linear-gradient(120deg, var(--text), var(--muted));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+      margin-bottom: 14px;
+    }
+    .updated {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.88rem; color: var(--muted);
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--surface-border);
+    }
+    .intro { color: var(--muted); margin-top: 24px; font-size: 1.02rem; }
+
+    .toc {
+      margin: 40px 0;
+      padding: 24px 28px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+    }
+    .toc h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
+    .toc ol { list-style: none; counter-reset: toc; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+    .toc li { counter-increment: toc; font-size: 0.94rem; }
+    .toc li a { color: var(--muted); }
+    .toc li a::before { content: counter(toc) ". "; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .toc li a:hover { color: var(--text); text-decoration: none; }
+
+    section.clause { margin-top: 44px; scroll-margin-top: 84px; }
+    section.clause h2 {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px;
+      display: flex; align-items: baseline; gap: 12px;
+    }
+    section.clause h2 .n { color: var(--accent); font-size: 0.95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    section.clause h3 { font-size: 1.02rem; font-weight: 600; margin: 22px 0 8px; color: var(--text); }
+    section.clause p { color: var(--muted); margin-bottom: 14px; }
+    section.clause ul { list-style: none; margin: 0 0 16px; display: grid; gap: 10px; }
+    section.clause ul li { color: var(--muted); padding-left: 26px; position: relative; }
+    section.clause ul li::before {
+      content: ""; position: absolute; left: 4px; top: 11px; width: 7px; height: 7px; border-radius: 2px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+    section.clause strong { color: var(--text); font-weight: 600; }
+
+    .callout {
+      margin: 24px 0; padding: 18px 22px; border-radius: 14px;
+      background: rgba(139, 92, 246, 0.07); border: 1px solid rgba(139, 92, 246, 0.24);
+      color: var(--muted); font-size: 0.95rem;
+    }
+    .legal-emphasis { text-transform: none; }
+
+    footer { border-top: 1px solid var(--surface-border); padding: 40px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--text); text-decoration: none; }
+    .footer-copy { color: var(--muted); font-size: 0.86rem; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (max-width: 560px) {
+      .toc ol { grid-template-columns: 1fr; }
+      .container { padding: 0 18px; }
+      .back-link span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img class="logo" src="favicon.png" width="30" height="30" alt="" aria-hidden="true" />
+        MindFlux Studio
+      </a>
+      <div class="nav-right">
+        <a class="back-link" href="index.html">← <span data-i18n="back_home">Back to home</span></a>
+        <div class="lang-switch" id="langSwitch">
+          <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+            <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            <span id="langCurrent">EN</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language">
+            <li role="option" data-lang="en" aria-selected="true">English <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li>
+            <li role="option" data-lang="vi" aria-selected="false">Tiếng Việt <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container">
+      <div class="doc-head">
+        <span class="eyebrow" data-i18n="legal_eyebrow">Legal</span>
+        <h1 data-i18n="doc_title">Terms of Service</h1>
+        <div class="updated">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span data-i18n="updated_label">Last updated:</span> <strong style="color:var(--text);font-weight:600;">[Last Updated Date]</strong>
+        </div>
+        <p class="intro" data-i18n="intro">These Terms of Service ("Terms") govern your access to and use of the mobile games, applications, and related services (collectively, the "Apps") provided by MindFlux Studio ("MindFlux Studio", "we", "us", or "our"), including our titles distributed for Android devices and any future iOS applications. Please read these Terms carefully before using our Apps.</p>
+      </div>
+
+      <nav class="toc" aria-label="Table of contents">
+        <h2 data-i18n="toc_title">Contents</h2>
+        <ol>
+          <li><a href="#acceptance" data-i18n="toc1">Acceptance of Terms</a></li>
+          <li><a href="#license" data-i18n="toc2">License to Use</a></li>
+          <li><a href="#ip" data-i18n="toc3">Intellectual Property</a></li>
+          <li><a href="#responsibilities" data-i18n="toc4">User Responsibilities</a></li>
+          <li><a href="#third-party" data-i18n="toc5">Third-Party Services & Stores</a></li>
+          <li><a href="#disclaimer" data-i18n="toc6">Disclaimer of Warranties</a></li>
+          <li><a href="#liability" data-i18n="toc7">Limitation of Liability</a></li>
+          <li><a href="#termination" data-i18n="toc8">Termination</a></li>
+          <li><a href="#changes" data-i18n="toc9">Changes to These Terms</a></li>
+          <li><a href="#governing" data-i18n="toc10">Governing Law</a></li>
+          <li><a href="#contact" data-i18n="toc11">Contact Us</a></li>
+        </ol>
+      </nav>
+
+      <section class="clause" id="acceptance" data-i18n="sec_acceptance">
+        <h2><span class="n">01</span> Acceptance of Terms</h2>
+        <p>By downloading, installing, accessing, or using any of our Apps, you confirm that you have read, understood, and agree to be bound by these Terms and by our <a href="privacy.html">Privacy Policy</a>, which is incorporated herein by reference. If you do not agree to these Terms, you must not download, install, or use our Apps.</p>
+        <p>If you are using our Apps on behalf of a minor, you represent that you are the parent or legal guardian and that you accept these Terms on their behalf. You must be of the minimum age required to form a binding contract in your jurisdiction, or have the consent of a parent or guardian.</p>
+      </section>
+
+      <section class="clause" id="license" data-i18n="sec_license">
+        <h2><span class="n">02</span> License to Use</h2>
+        <p>Subject to your compliance with these Terms, MindFlux Studio grants you a limited, personal, non-exclusive, non-transferable, non-sublicensable, and revocable license to download and use our Apps on devices that you own or control, solely for your personal, non-commercial entertainment purposes.</p>
+        <p>This license does not grant you any ownership rights in the Apps. All rights not expressly granted to you are reserved by MindFlux Studio and its licensors.</p>
+      </section>
+
+      <section class="clause" id="ip" data-i18n="sec_ip">
+        <h2><span class="n">03</span> Intellectual Property</h2>
+        <p>The Apps and all of their contents — including but not limited to software, source code, game mechanics, level designs, graphics, user interfaces, text, sounds, music, logos, trademarks, and the "MindFlux Studio" name and branding — are owned by or licensed to MindFlux Studio and are protected by copyright, trademark, and other intellectual property laws.</p>
+        <p>Except as expressly permitted by these Terms or applicable law, you agree that you will not:</p>
+        <ul>
+          <li>Copy, modify, adapt, translate, or create derivative works from the Apps;</li>
+          <li>Reverse engineer, decompile, or disassemble the Apps, or attempt to derive their source code;</li>
+          <li>Rent, lease, lend, sell, sublicense, distribute, or otherwise commercially exploit the Apps; or</li>
+          <li>Remove, obscure, or alter any copyright, trademark, or other proprietary notices.</li>
+        </ul>
+      </section>
+
+      <section class="clause" id="responsibilities" data-i18n="sec_responsibilities">
+        <h2><span class="n">04</span> User Responsibilities</h2>
+        <p>You agree to use the Apps only for lawful purposes and in accordance with these Terms. In particular, you agree that you will not:</p>
+        <ul>
+          <li>Use the Apps in any way that violates applicable local, national, or international law or regulation;</li>
+          <li>Interfere with, disrupt, or attempt to gain unauthorized access to the Apps, our servers, or any networks connected to them;</li>
+          <li>Use cheats, automation software, bots, hacks, mods, or any unauthorized third-party software designed to modify or interfere with the Apps;</li>
+          <li>Exploit bugs, vulnerabilities, or undocumented features to gain an unfair advantage; or</li>
+          <li>Use the Apps to transmit malware, or to engage in any activity that harms, harasses, or infringes the rights of others.</li>
+        </ul>
+        <p>You are responsible for any device, network, and data charges you incur while using our Apps, and for maintaining the security of your device.</p>
+      </section>
+
+      <section class="clause" id="third-party" data-i18n="sec_third">
+        <h2><span class="n">05</span> Third-Party Services & App Stores</h2>
+        <p>Our Apps are distributed through third-party platforms such as the Google Play Store and, in the future, the Apple App Store. Your download and use of the Apps are also subject to the terms and policies of the relevant platform provider.</p>
+        <p>Our Apps may include third-party services, including analytics and advertising, such as Google Play Services, Firebase Analytics, and Google AdMob. We are not responsible for the practices of these third parties, and your use of their services is governed by their own terms and privacy policies.</p>
+        <div class="callout">
+          <strong class="legal-emphasis">Apple App Store note:</strong> Where an App is obtained through the Apple App Store, you acknowledge that these Terms are between you and MindFlux Studio only, and not with Apple. Apple is not responsible for the Apps or their content, and Apple has no obligation to provide maintenance or support for the Apps.
+        </div>
+      </section>
+
+      <section class="clause" id="disclaimer" data-i18n="sec_disclaimer">
+        <h2><span class="n">06</span> Disclaimer of Warranties</h2>
+        <p>To the maximum extent permitted by applicable law, the Apps are provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis, without warranties of any kind, whether express, implied, or statutory. MindFlux Studio expressly disclaims all warranties, including but not limited to implied warranties of merchantability, fitness for a particular purpose, title, and non-infringement.</p>
+        <p>We do not warrant that the Apps will be uninterrupted, timely, secure, or error-free, that defects will be corrected, or that the Apps are free of viruses or other harmful components. Any cognitive, educational, or "brain-training" benefits described are offered for entertainment purposes and are not a substitute for professional medical, psychological, or educational advice.</p>
+      </section>
+
+      <section class="clause" id="liability" data-i18n="sec_liability">
+        <h2><span class="n">07</span> Limitation of Liability</h2>
+        <p>To the fullest extent permitted by applicable law, in no event shall MindFlux Studio, its owners, employees, or licensors be liable for any indirect, incidental, special, consequential, punitive, or exemplary damages, including but not limited to loss of profits, data, goodwill, or other intangible losses, arising out of or relating to your access to or use of, or inability to use, the Apps.</p>
+        <p>To the extent any liability cannot be excluded, the total aggregate liability of MindFlux Studio arising out of or relating to these Terms or the Apps shall not exceed the greater of the amount you paid us, if any, to use the relevant App in the twelve (12) months preceding the claim, or USD $50.</p>
+        <p>Some jurisdictions do not allow the exclusion or limitation of certain warranties or liabilities, so some of the above limitations may not apply to you. In such cases, our liability is limited to the maximum extent permitted by law.</p>
+      </section>
+
+      <section class="clause" id="termination" data-i18n="sec_termination">
+        <h2><span class="n">08</span> Termination</h2>
+        <p>These Terms remain in effect while you use the Apps. We may suspend or terminate your access to the Apps at any time, with or without notice, if we reasonably believe you have violated these Terms or if we discontinue an App.</p>
+        <p>You may stop using the Apps at any time by uninstalling them from your devices. Provisions that by their nature should survive termination — including intellectual property rights, disclaimers, limitations of liability, and governing law — will continue to apply.</p>
+      </section>
+
+      <section class="clause" id="changes" data-i18n="sec_changes">
+        <h2><span class="n">09</span> Changes to These Terms</h2>
+        <p>We may revise these Terms from time to time to reflect changes to our Apps, our business, or legal requirements. When we make material changes, we will update the "Last updated" date at the top of this page and, where appropriate, provide additional notice. Your continued use of the Apps after the revised Terms take effect constitutes your acceptance of the changes.</p>
+      </section>
+
+      <section class="clause" id="governing" data-i18n="sec_governing">
+        <h2><span class="n">10</span> Governing Law</h2>
+        <p>These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which MindFlux Studio is established, without regard to its conflict-of-law principles. You agree that any dispute arising out of or relating to these Terms or the Apps shall be subject to the exclusive jurisdiction of the competent courts of that jurisdiction, except where applicable mandatory consumer protection laws provide otherwise.</p>
+      </section>
+
+      <section class="clause" id="contact" data-i18n="sec_contact">
+        <h2><span class="n">11</span> Contact Us</h2>
+        <p>If you have any questions about these Terms, please contact us:</p>
+        <ul>
+          <li><strong>MindFlux Studio</strong></li>
+          <li>Email: <a href="mailto:mono.workplace@gmail.com">mono.workplace@gmail.com</a></li>
+          <li>Website: <a href="https://mindflux.studio">mindflux.studio</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">© <span id="year">2026</span> MindFlux Studio. <span data-i18n="footer_rights">All rights reserved.</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html" data-i18n="footer_home">Home</a></li>
+        <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+        <li><a href="terms.html" data-i18n="footer_terms">Terms of Service</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- i18n: English captured from DOM, Vietnamese overrides below ----------
+    const VI = {
+      __title: "Điều khoản dịch vụ — MindFlux Studio",
+      __desc: "Điều khoản Dịch vụ của MindFlux Studio cho các trò chơi giải đố di động trên Android và các ứng dụng iOS trong tương lai, bao gồm giấy phép, sở hữu trí tuệ, tuyên bố miễn trừ và giới hạn trách nhiệm.",
+      legal_eyebrow: "Pháp lý",
+      doc_title: "Điều khoản dịch vụ",
+      updated_label: "Cập nhật lần cuối:",
+      back_home: "Về trang chủ",
+      toc_title: "Mục lục",
+      toc1: "Chấp nhận điều khoản",
+      toc2: "Giấy phép sử dụng",
+      toc3: "Sở hữu trí tuệ",
+      toc4: "Trách nhiệm của người dùng",
+      toc5: "Dịch vụ và cửa hàng của bên thứ ba",
+      toc6: "Tuyên bố miễn trừ bảo đảm",
+      toc7: "Giới hạn trách nhiệm",
+      toc8: "Chấm dứt",
+      toc9: "Thay đổi đối với Điều khoản",
+      toc10: "Luật điều chỉnh",
+      toc11: "Liên hệ với chúng tôi",
+      footer_home: "Trang chủ",
+      footer_privacy: "Chính sách bảo mật",
+      footer_terms: "Điều khoản dịch vụ",
+      footer_rights: "Bảo lưu mọi quyền.",
+      intro: 'Điều khoản Dịch vụ này ("Điều khoản") điều chỉnh việc bạn truy cập và sử dụng các trò chơi di động, ứng dụng và dịch vụ liên quan (gọi chung là "Ứng dụng") do MindFlux Studio ("MindFlux Studio", "chúng tôi") cung cấp, bao gồm các tựa game được phân phối cho thiết bị Android và bất kỳ ứng dụng iOS nào trong tương lai. Vui lòng đọc kỹ các Điều khoản này trước khi sử dụng Ứng dụng của chúng tôi.',
+      sec_acceptance: `
+        <h2><span class="n">01</span> Chấp nhận điều khoản</h2>
+        <p>Bằng việc tải xuống, cài đặt, truy cập hoặc sử dụng bất kỳ Ứng dụng nào của chúng tôi, bạn xác nhận rằng bạn đã đọc, hiểu và đồng ý bị ràng buộc bởi các Điều khoản này cũng như <a href="privacy.html">Chính sách Bảo mật</a> của chúng tôi, vốn được dẫn chiếu và là một phần của Điều khoản này. Nếu bạn không đồng ý với các Điều khoản này, bạn không được tải xuống, cài đặt hoặc sử dụng Ứng dụng của chúng tôi.</p>
+        <p>Nếu bạn sử dụng Ứng dụng thay mặt cho một trẻ vị thành niên, bạn cam đoan rằng bạn là cha mẹ hoặc người giám hộ hợp pháp và chấp nhận các Điều khoản này thay mặt cho trẻ. Bạn phải đủ độ tuổi tối thiểu cần thiết để giao kết hợp đồng ràng buộc tại khu vực pháp lý của mình, hoặc có sự đồng ý của cha mẹ hay người giám hộ.</p>`,
+      sec_license: `
+        <h2><span class="n">02</span> Giấy phép sử dụng</h2>
+        <p>Tùy thuộc vào việc bạn tuân thủ các Điều khoản này, MindFlux Studio cấp cho bạn một giấy phép có giới hạn, mang tính cá nhân, không độc quyền, không thể chuyển nhượng, không thể cấp phép lại và có thể thu hồi để tải xuống và sử dụng Ứng dụng trên các thiết bị mà bạn sở hữu hoặc kiểm soát, chỉ nhằm mục đích giải trí cá nhân, phi thương mại.</p>
+        <p>Giấy phép này không trao cho bạn bất kỳ quyền sở hữu nào đối với Ứng dụng. Mọi quyền không được trao một cách rõ ràng cho bạn đều được MindFlux Studio và các bên cấp phép của mình bảo lưu.</p>`,
+      sec_ip: `
+        <h2><span class="n">03</span> Sở hữu trí tuệ</h2>
+        <p>Ứng dụng và toàn bộ nội dung của chúng — bao gồm nhưng không giới hạn ở phần mềm, mã nguồn, cơ chế trò chơi, thiết kế màn chơi, đồ họa, giao diện người dùng, văn bản, âm thanh, nhạc, biểu trưng, nhãn hiệu cùng tên gọi và thương hiệu "MindFlux Studio" — thuộc sở hữu hoặc được cấp phép cho MindFlux Studio và được bảo hộ bởi luật bản quyền, nhãn hiệu và các luật sở hữu trí tuệ khác.</p>
+        <p>Trừ khi được các Điều khoản này hoặc pháp luật hiện hành cho phép rõ ràng, bạn đồng ý rằng bạn sẽ không:</p>
+        <ul>
+          <li>Sao chép, sửa đổi, điều chỉnh, dịch hoặc tạo ra các tác phẩm phái sinh từ Ứng dụng;</li>
+          <li>Dịch ngược, biên dịch ngược hoặc tháo rời Ứng dụng, hoặc cố gắng truy xuất mã nguồn của chúng;</li>
+          <li>Cho thuê, cho mượn, bán, cấp phép lại, phân phối hoặc khai thác thương mại Ứng dụng dưới bất kỳ hình thức nào; hoặc</li>
+          <li>Gỡ bỏ, che giấu hoặc thay đổi bất kỳ thông báo bản quyền, nhãn hiệu hay quyền sở hữu nào.</li>
+        </ul>`,
+      sec_responsibilities: `
+        <h2><span class="n">04</span> Trách nhiệm của người dùng</h2>
+        <p>Bạn đồng ý chỉ sử dụng Ứng dụng cho các mục đích hợp pháp và theo các Điều khoản này. Cụ thể, bạn đồng ý rằng bạn sẽ không:</p>
+        <ul>
+          <li>Sử dụng Ứng dụng theo bất kỳ cách nào vi phạm luật hoặc quy định hiện hành ở cấp địa phương, quốc gia hay quốc tế;</li>
+          <li>Can thiệp, gây gián đoạn hoặc cố gắng truy cập trái phép vào Ứng dụng, máy chủ của chúng tôi hoặc bất kỳ mạng nào kết nối với chúng;</li>
+          <li>Sử dụng gian lận, phần mềm tự động, bot, hack, bản mod hoặc bất kỳ phần mềm bên thứ ba trái phép nào được thiết kế để sửa đổi hoặc can thiệp vào Ứng dụng;</li>
+          <li>Khai thác lỗi, lỗ hổng hoặc các tính năng không được ghi nhận để giành lợi thế không công bằng; hoặc</li>
+          <li>Sử dụng Ứng dụng để phát tán phần mềm độc hại, hoặc tham gia bất kỳ hoạt động nào gây hại, quấy rối hoặc xâm phạm quyền của người khác.</li>
+        </ul>
+        <p>Bạn chịu trách nhiệm về mọi chi phí thiết bị, mạng và dữ liệu phát sinh khi sử dụng Ứng dụng, cũng như việc duy trì tính bảo mật cho thiết bị của mình.</p>`,
+      sec_third: `
+        <h2><span class="n">05</span> Dịch vụ và cửa hàng của bên thứ ba</h2>
+        <p>Ứng dụng của chúng tôi được phân phối qua các nền tảng của bên thứ ba như Google Play Store và, trong tương lai, Apple App Store. Việc bạn tải xuống và sử dụng Ứng dụng cũng tuân theo các điều khoản và chính sách của nhà cung cấp nền tảng liên quan.</p>
+        <p>Ứng dụng của chúng tôi có thể bao gồm các dịch vụ của bên thứ ba, bao gồm phân tích và quảng cáo, chẳng hạn như Google Play Services, Firebase Analytics và Google AdMob. Chúng tôi không chịu trách nhiệm về các hoạt động của những bên thứ ba này, và việc bạn sử dụng dịch vụ của họ được điều chỉnh bởi các điều khoản và chính sách bảo mật riêng của họ.</p>
+        <div class="callout">
+          <strong class="legal-emphasis">Lưu ý về Apple App Store:</strong> Khi một Ứng dụng được tải qua Apple App Store, bạn thừa nhận rằng các Điều khoản này chỉ là giữa bạn và MindFlux Studio, chứ không phải với Apple. Apple không chịu trách nhiệm về Ứng dụng hoặc nội dung của chúng, và Apple không có nghĩa vụ cung cấp bảo trì hay hỗ trợ cho Ứng dụng.
+        </div>`,
+      sec_disclaimer: `
+        <h2><span class="n">06</span> Tuyên bố miễn trừ bảo đảm</h2>
+        <p>Trong phạm vi tối đa được pháp luật hiện hành cho phép, Ứng dụng được cung cấp trên cơ sở <strong>"nguyên trạng"</strong> và <strong>"khi sẵn có"</strong>, không kèm theo bất kỳ bảo đảm nào, dù là rõ ràng, ngụ ý hay theo luật định. MindFlux Studio tuyên bố miễn trừ rõ ràng mọi bảo đảm, bao gồm nhưng không giới hạn ở các bảo đảm ngụ ý về khả năng thương mại, sự phù hợp cho một mục đích cụ thể, quyền sở hữu và không vi phạm.</p>
+        <p>Chúng tôi không bảo đảm rằng Ứng dụng sẽ không bị gián đoạn, kịp thời, an toàn hay không có lỗi, rằng các lỗi sẽ được khắc phục, hoặc rằng Ứng dụng không chứa vi-rút hay các thành phần gây hại khác. Bất kỳ lợi ích nhận thức, giáo dục hay "rèn luyện trí não" nào được mô tả đều nhằm mục đích giải trí và không thay thế cho lời khuyên y tế, tâm lý hay giáo dục chuyên môn.</p>`,
+      sec_liability: `
+        <h2><span class="n">07</span> Giới hạn trách nhiệm</h2>
+        <p>Trong phạm vi tối đa được pháp luật hiện hành cho phép, trong mọi trường hợp, MindFlux Studio, các chủ sở hữu, nhân viên hoặc bên cấp phép của mình sẽ không chịu trách nhiệm về bất kỳ thiệt hại gián tiếp, ngẫu nhiên, đặc biệt, mang tính hệ quả, mang tính trừng phạt hoặc làm gương nào, bao gồm nhưng không giới hạn ở việc mất lợi nhuận, dữ liệu, uy tín hoặc các tổn thất vô hình khác, phát sinh từ hoặc liên quan đến việc bạn truy cập, sử dụng hoặc không thể sử dụng Ứng dụng.</p>
+        <p>Trong phạm vi không thể loại trừ trách nhiệm, tổng trách nhiệm chung của MindFlux Studio phát sinh từ hoặc liên quan đến các Điều khoản này hay Ứng dụng sẽ không vượt quá số tiền lớn hơn giữa số tiền bạn đã trả cho chúng tôi, nếu có, để sử dụng Ứng dụng liên quan trong mười hai (12) tháng trước khi phát sinh khiếu nại, hoặc 50 USD.</p>
+        <p>Một số khu vực pháp lý không cho phép loại trừ hoặc giới hạn một số bảo đảm hay trách nhiệm nhất định, do đó một số giới hạn nêu trên có thể không áp dụng cho bạn. Trong những trường hợp đó, trách nhiệm của chúng tôi được giới hạn trong phạm vi tối đa mà pháp luật cho phép.</p>`,
+      sec_termination: `
+        <h2><span class="n">08</span> Chấm dứt</h2>
+        <p>Các Điều khoản này có hiệu lực trong suốt thời gian bạn sử dụng Ứng dụng. Chúng tôi có thể tạm ngưng hoặc chấm dứt quyền truy cập của bạn vào Ứng dụng bất cứ lúc nào, có hoặc không có thông báo, nếu chúng tôi có cơ sở hợp lý để tin rằng bạn đã vi phạm các Điều khoản này hoặc nếu chúng tôi ngừng cung cấp một Ứng dụng.</p>
+        <p>Bạn có thể ngừng sử dụng Ứng dụng bất cứ lúc nào bằng cách gỡ cài đặt chúng khỏi thiết bị của bạn. Các điều khoản mà về bản chất cần tiếp tục có hiệu lực sau khi chấm dứt — bao gồm quyền sở hữu trí tuệ, tuyên bố miễn trừ, giới hạn trách nhiệm và luật điều chỉnh — sẽ tiếp tục được áp dụng.</p>`,
+      sec_changes: `
+        <h2><span class="n">09</span> Thay đổi đối với Điều khoản</h2>
+        <p>Chúng tôi có thể sửa đổi các Điều khoản này theo thời gian để phản ánh những thay đổi đối với Ứng dụng, hoạt động kinh doanh hoặc yêu cầu pháp lý của chúng tôi. Khi có thay đổi quan trọng, chúng tôi sẽ cập nhật ngày "Cập nhật lần cuối" ở đầu trang này và, khi thích hợp, cung cấp thông báo bổ sung. Việc bạn tiếp tục sử dụng Ứng dụng sau khi các Điều khoản sửa đổi có hiệu lực đồng nghĩa với việc bạn chấp nhận những thay đổi đó.</p>`,
+      sec_governing: `
+        <h2><span class="n">10</span> Luật điều chỉnh</h2>
+        <p>Các Điều khoản này được điều chỉnh và diễn giải theo pháp luật của khu vực pháp lý nơi MindFlux Studio được thành lập, không xét đến các nguyên tắc xung đột pháp luật. Bạn đồng ý rằng mọi tranh chấp phát sinh từ hoặc liên quan đến các Điều khoản này hay Ứng dụng sẽ thuộc thẩm quyền tài phán riêng của các tòa án có thẩm quyền tại khu vực pháp lý đó, trừ khi luật bảo vệ người tiêu dùng bắt buộc hiện hành quy định khác.</p>`,
+      sec_contact: `
+        <h2><span class="n">11</span> Liên hệ với chúng tôi</h2>
+        <p>Nếu bạn có bất kỳ câu hỏi nào về các Điều khoản này, vui lòng liên hệ:</p>
+        <ul>
+          <li><strong>MindFlux Studio</strong></li>
+          <li>Email: <a href="mailto:mono.workplace@gmail.com">mono.workplace@gmail.com</a></li>
+          <li>Website: <a href="https://mindflux.studio">mindflux.studio</a></li>
+        </ul>`
+    };
+
+    const SUPPORTED = ['en', 'vi'];
+    const LANG_LABEL = { en: 'EN', vi: 'VI' };
+    const baseEN = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { baseEN[el.getAttribute('data-i18n')] = el.innerHTML; });
+    const baseTitle = document.title;
+    const descMeta = document.querySelector('meta[name="description"]');
+    const baseDesc = descMeta ? descMeta.getAttribute('content') : '';
+
+    function applyLang(lang) {
+      if (!SUPPORTED.includes(lang)) lang = 'en';
+      const vi = lang === 'vi';
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        const val = vi ? (VI[k] != null ? VI[k] : baseEN[k]) : baseEN[k];
+        if (val != null) el.innerHTML = val;
+      });
+      document.title = vi && VI.__title ? VI.__title : baseTitle;
+      if (descMeta) descMeta.setAttribute('content', vi && VI.__desc ? VI.__desc : baseDesc);
+      const cur = document.getElementById('langCurrent');
+      if (cur) cur.textContent = LANG_LABEL[lang];
+      document.querySelectorAll('#langMenu li').forEach(li => {
+        li.setAttribute('aria-selected', li.getAttribute('data-lang') === lang ? 'true' : 'false');
+      });
+      try { localStorage.setItem('mf-lang', lang); } catch (e) {}
+    }
+
+    let initialLang = 'en';
+    try {
+      const stored = localStorage.getItem('mf-lang');
+      if (stored && SUPPORTED.includes(stored)) initialLang = stored;
+      else if ((navigator.language || '').toLowerCase().startsWith('vi')) initialLang = 'vi';
+    } catch (e) {}
+    applyLang(initialLang);
+
+    const langSwitch = document.getElementById('langSwitch');
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    function closeLangMenu() { langSwitch.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); }
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = langSwitch.classList.toggle('open');
+      langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    langMenu.querySelectorAll('li').forEach(li => {
+      li.addEventListener('click', () => { applyLang(li.getAttribute('data-lang')); closeLangMenu(); });
+    });
+    document.addEventListener('click', (e) => { if (!langSwitch.contains(e.target)) closeLangMenu(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLangMenu(); });
+  </script>
+</body>
+</html>

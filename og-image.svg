@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#0B1020"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="15%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#6366F1" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="90%" cy="10%" r="65%">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow3" cx="80%" cy="100%" r="60%">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="0.5" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="tileGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect width="1200" height="630" fill="url(#glow3)"/>
+
+  <!-- Logo mark -->
+  <g transform="translate(90, 96)">
+    <rect width="76" height="76" rx="20" fill="url(#logoGrad)"/>
+    <path d="M22 56 V26 l16 14 l16 -14 v30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="186" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="6" fill="#94A3B8">MINDFLUX STUDIO</text>
+
+  <!-- Headline -->
+  <text x="90" y="320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="-2" fill="url(#brandGrad)">Brain-training games</text>
+  <text x="90" y="410" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="-2" fill="#F8FAFC">for sharper minds.</text>
+
+  <!-- Subline -->
+  <text x="92" y="478" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#94A3B8">Games that sharpen logic, memory, and problem-solving.</text>
+
+  <!-- Decorative puzzle tiles, bottom-right -->
+  <g transform="translate(840, 470)" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="700" text-anchor="middle">
+    <g>
+      <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#tileGlow)" stroke="#6366F1" stroke-opacity="0.4"/>
+      <text x="32" y="46" fill="#F8FAFC">9</text>
+    </g>
+    <g>
+      <rect x="76" y="0" width="64" height="64" rx="14" fill="rgba(255,255,255,0.04)" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="108" y="46" fill="#94A3B8">3</text>
+    </g>
+    <g>
+      <rect x="152" y="0" width="64" height="64" rx="14" fill="url(#tileGlow)" stroke="#22D3EE" stroke-opacity="0.4"/>
+      <text x="184" y="46" fill="#F8FAFC">7</text>
+    </g>
+    <g>
+      <rect x="228" y="0" width="64" height="64" rx="14" fill="rgba(255,255,255,0.04)" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="260" y="46" fill="#94A3B8">5</text>
+    </g>
+  </g>
+
+  <!-- Domain pill -->
+  <g transform="translate(90, 520)">
+    <rect width="220" height="44" rx="22" fill="rgba(255,255,255,0.04)" stroke="#ffffff" stroke-opacity="0.10"/>
+    <circle cx="26" cy="22" r="4" fill="#22D3EE"/>
+    <text x="44" y="29" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#F8FAFC">mindflux.studio</text>
+  </g>
+</svg>
