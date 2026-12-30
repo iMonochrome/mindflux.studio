@@ -2,856 +2,674 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MindFlux Studio — Brain-Training Games for Logic, Memory & Problem-Solving</title>
-  <meta name="description" content="MindFlux Studio creates thoughtful mobile brain-training games that sharpen logic, memory, and problem-solving. Sudoku, number puzzles, memory training, and more." />
-  <meta name="theme-color" content="#0B1020" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindFlux Studio: calm games for your phone</title>
+  <meta name="description" content="MindFlux Studio makes calm mobile games without ads: Roadsong, an endless relaxing drive, and Number Flow, a number puzzle with a koi, a penguin and seven more characters." />
+  <meta name="theme-color" content="#0c6a9c" />
   <meta name="author" content="MindFlux Studio" />
   <link rel="canonical" href="https://mindflux.studio/" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="MindFlux Studio" />
-  <meta property="og:title" content="MindFlux Studio — Games that sharpen logic, memory, and problem-solving" />
-  <meta property="og:description" content="Thoughtful mobile brain-training games designed for calm, meaningful mental challenge." />
+  <meta property="og:title" content="MindFlux Studio: calm games for your phone" />
+  <meta property="og:description" content="Play for two minutes or for a whole evening. Take a drive with no destination, or lead a koi across a pond of numbers." />
   <meta property="og:url" content="https://mindflux.studio/" />
   <meta property="og:image" content="https://mindflux.studio/og-image.png" />
-
-  <!-- Twitter -->
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MindFlux Studio — Brain-Training Games" />
-  <meta name="twitter:description" content="Games that sharpen logic, memory, and problem-solving." />
-  <meta name="twitter:image" content="https://mindflux.studio/og-image.png" />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="icon-64.png" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="preload" href="fonts/baloo-2-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <style>
-    :root {
-      --bg: #0B1020;
-      --primary: #6366F1;
-      --secondary: #8B5CF6;
-      --accent: #22D3EE;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
+    /* Baloo 2, the typeface of Number Flow. Licence: fonts/OFL.txt */
+    @font-face {
+      font-family: "Baloo 2";
+      font-weight: 400 800;
+      font-display: swap;
+      src: url(fonts/baloo-2-latin.woff2) format("woff2");
+    }
+    @font-face {
+      font-family: "Baloo 2";
+      font-weight: 400 800;
+      font-display: swap;
+      src: url(fonts/baloo-2-vietnamese.woff2) format("woff2");
+      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0,
+        U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+    }
 
-      --surface: rgba(255, 255, 255, 0.04);
-      --surface-border: rgba(255, 255, 255, 0.08);
-      --surface-hover: rgba(255, 255, 255, 0.06);
-      --radius: 16px;
-      --radius-sm: 10px;
-      --maxw: 1120px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    :root {
+      --sky: #0c6a9c;
+      --pond: #0a4247;
+      --dusk: #2f2223;
+      --night: #0b1020;
+      --sun: #ffd95a;
+      --ink: #17212b;
+      --edge: max(24px, calc((100vw - 1240px) / 2));
+      --round: "Baloo 2", "Segoe UI", system-ui, sans-serif;
+      --ease: cubic-bezier(0.3, 0.9, 0.3, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      font: 400 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--night);
+      color: #fff;
       overflow-x: hidden;
     }
+    img, svg { display: block; }
+    a { color: inherit; }
+    ul { list-style: none; }
+    h1, h2, h3 { font-family: var(--round); line-height: 1.05; text-wrap: balance; }
+    h2 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); font-weight: 800; letter-spacing: -0.01em; }
+    /* Vietnamese carries marks above and below its letters. */
+    :lang(vi) :is(h1, h2, h3) { line-height: 1.18; letter-spacing: 0; }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
+    [hidden], [data-i18n]:empty { display: none !important; }
 
-    /* Ambient gradient background */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(60% 50% at 15% 0%, rgba(99, 102, 241, 0.18), transparent 60%),
-        radial-gradient(50% 45% at 85% 10%, rgba(139, 92, 246, 0.16), transparent 60%),
-        radial-gradient(45% 40% at 50% 100%, rgba(34, 211, 238, 0.10), transparent 60%);
-      pointer-events: none;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    ::selection { background: rgba(99, 102, 241, 0.35); color: #fff; }
-
-    .container {
-      width: 100%;
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(120deg, var(--primary), var(--secondary) 45%, var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-
-    .eyebrow {
+    .button {
       display: inline-block;
-      font-size: 0.8rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 16px;
+      padding: 12px 24px 11px;
+      border-radius: 14px;
+      background: var(--sun);
+      color: var(--ink);
+      font: 700 1.1rem/1.35 var(--round);
+      text-decoration: none;
+      box-shadow: 0 4px 0 #c08a1a;
+      transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
     }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #c08a1a; }
+    .button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c08a1a; }
+    .link { font: 600 1.1rem/1.35 var(--round); text-underline-offset: 5px; text-decoration-thickness: 2px; text-decoration-color: rgba(255, 255, 255, 0.5); }
+    .link:hover { text-decoration-color: #fff; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; }
 
-    section { padding: 96px 0; position: relative; }
-
-    h2.section-title {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-
-    .section-lead {
-      color: var(--muted);
-      max-width: 620px;
-      font-size: 1.05rem;
-    }
-
-    /* ---------- Header / Nav ---------- */
+    /* ---------- Header ---------- */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(11, 16, 32, 0.6);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
-    }
-    header.scrolled {
-      border-bottom-color: var(--surface-border);
-      background: rgba(11, 16, 32, 0.82);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      font-size: 1.05rem;
-    }
-    .brand .logo {
-      width: 32px; height: 32px;
-      display: block; object-fit: contain;
-      filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.35));
-    }
-
-    .nav-links {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 5;
       display: flex;
       align-items: center;
       gap: 32px;
-      list-style: none;
+      padding: 20px var(--edge);
     }
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.94rem;
-      font-weight: 500;
-      transition: color 0.2s var(--ease);
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      padding: 12px 22px;
-      border-radius: 12px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.2s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease);
-      white-space: nowrap;
-    }
-    .btn:active { transform: translateY(1px); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    .brand { display: flex; align-items: center; gap: 12px; font: 700 1.25rem/1 var(--round); text-decoration: none; }
+    .brand svg { width: 46px; height: 23px; }
+    nav { margin-left: auto; }
+    nav ul { display: flex; gap: 28px; }
+    nav a { font: 600 1.05rem/1 var(--round); text-decoration: none; padding: 10px 0; display: block; }
+    nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+    .langs { display: flex; padding: 3px; border-radius: 12px; background: rgba(4, 34, 44, 0.55); }
+    .langs button {
+      min-width: 44px;
+      padding: 8px 10px 7px;
+      border: 0;
+      border-radius: 9px;
+      background: none;
       color: #fff;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+      font: 700 0.95rem/1.2 var(--round);
+      cursor: pointer;
     }
-    .btn-primary:hover { box-shadow: 0 12px 32px rgba(99, 102, 241, 0.45); transform: translateY(-2px); }
+    .langs button[aria-pressed="true"] { background: #fff; color: var(--ink); }
 
-    .btn-ghost {
-      background: var(--surface);
-      border-color: var(--surface-border);
-      color: var(--text);
-    }
-    .btn-ghost:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.18); transform: translateY(-2px); }
-
-    .nav .btn { padding: 9px 18px; }
-
-    .nav-right { display: flex; align-items: center; gap: 12px; }
-
-    /* ---------- Language switcher ---------- */
-    .lang-switch { position: relative; }
-    .lang-btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-family: inherit; font-size: 0.9rem; font-weight: 600;
-      color: var(--text); cursor: pointer;
-      padding: 9px 12px; border-radius: 12px;
-      background: var(--surface); border: 1px solid var(--surface-border);
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-    .lang-btn:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.18); }
-    .lang-btn .globe { width: 16px; height: 16px; }
-    .lang-btn .chev { width: 12px; height: 12px; opacity: 0.7; transition: transform 0.2s var(--ease); }
-    .lang-switch.open .lang-btn .chev { transform: rotate(180deg); }
-    .lang-menu {
-      position: absolute; top: calc(100% + 8px); right: 0;
-      min-width: 168px; list-style: none; margin: 0; padding: 6px;
-      background: rgba(17, 24, 44, 0.94);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--surface-border); border-radius: 14px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-      opacity: 0; visibility: hidden; transform: translateY(-6px);
-      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s var(--ease);
-      z-index: 200;
-    }
-    .lang-switch.open .lang-menu { opacity: 1; visibility: visible; transform: none; }
-    .lang-menu li {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 9px;
-      font-size: 0.9rem; font-weight: 500; color: var(--muted);
-      cursor: pointer; transition: background 0.15s var(--ease), color 0.15s var(--ease);
-    }
-    .lang-menu li:hover { background: var(--surface-hover); color: var(--text); }
-    .lang-menu li[aria-selected="true"] { color: var(--text); }
-    .lang-menu li .tick { width: 15px; height: 15px; opacity: 0; color: var(--accent); flex: 0 0 auto; }
-    .lang-menu li[aria-selected="true"] .tick { opacity: 1; }
-
-    /* ---------- Hero ---------- */
+    /* ---------- First screen: the bay on the left flows into the pond on the right ---------- */
     .hero {
-      padding-top: 110px;
-      padding-bottom: 110px;
-      text-align: center;
       position: relative;
+      min-height: max(100svh, 800px);
+      background: linear-gradient(#0a5c8c, #0f74a8 62%);
       overflow: hidden;
     }
-    .hero::before {
-      content: "";
+    .bay {
       position: absolute;
-      inset: 0;
-      z-index: 0;
-      background: url('background.png') center top / cover no-repeat;
-      opacity: 0.16;
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 10%, transparent 88%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 10%, transparent 88%);
-      pointer-events: none;
+      left: 0;
+      bottom: 0;
+      width: 60%;
+      height: min(54%, 36vw);
+      object-fit: cover;
+      object-position: 50% 100%;
+      -webkit-mask-image: linear-gradient(transparent, #000 30%);
+      mask-image: linear-gradient(transparent, #000 30%);
     }
-    .hero .container { position: relative; z-index: 1; }
-    .hero .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-    .hero .badge .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6);
-      animation: pulse 2.4s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.5); }
-      70% { box-shadow: 0 0 0 8px rgba(34, 211, 238, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
-    }
+    .pond, .shore { position: absolute; top: 0; right: 0; width: 54%; height: 100%; }
+    .pond { clip-path: url(#flow-wide); background: #1b8a8f url(art/pond.webp) 60% 100% / cover; }
+    /* Deeper water under the header, so that its words stay readable. */
+    .pond::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(rgba(6, 50, 58, 0.85), transparent); }
+    .shore path { fill: none; stroke: #fff; vector-effect: non-scaling-stroke; }
+    .shore .foam { stroke-width: 14px; opacity: 0.3; }
+    .shore .line { stroke-width: 5px; opacity: 0.95; }
+    .shore .tall { display: none; }
 
-    .hero h1 {
-      font-size: clamp(2.4rem, 6.5vw, 4.4rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
-      margin-bottom: 22px;
-    }
-    .hero .tagline {
-      font-size: clamp(1.1rem, 2.4vw, 1.5rem);
-      color: var(--text);
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-    .hero p.desc {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 36px;
-      font-size: 1.05rem;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .hello { position: relative; z-index: 2; width: 46%; padding: clamp(104px, 14vh, 150px) 0 0 var(--edge); }
+    h1 { font-size: clamp(3rem, 5.3vw, 5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 0.98; }
+    :lang(vi) h1 { font-size: clamp(2.5rem, 4vw, 3.8rem); }
+    .hello p { max-width: 27em; margin: 18px 30px 26px 0; font-size: 1.15rem; }
 
-    /* Hero showcase image */
-    .hero-visual {
-      margin: 64px auto 0;
-      max-width: 780px;
-      border-radius: 22px;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(99,102,241,0.5), rgba(139,92,246,0.25) 45%, rgba(34,211,238,0.45));
-      box-shadow: 0 30px 90px rgba(0,0,0,0.55), 0 0 60px rgba(99,102,241,0.18);
-      position: relative;
-    }
-    .hero-visual .frame {
-      border-radius: 21px;
-      overflow: hidden;
-      background: var(--bg);
-      line-height: 0;
-    }
-    .hero-visual img {
-      display: block;
-      width: 100%;
-      height: auto;
-      transition: transform 0.6s var(--ease);
-    }
-    .hero-visual:hover img { transform: scale(1.03); }
-
-    /* ---------- About ---------- */
-    .about-grid {
+    .puzzle {
+      --cell: min(9.2vw, 13.5vh, 132px);
+      position: absolute;
+      z-index: 2;
+      top: 54%;
+      right: calc(22% - var(--cell) * 2);
+      transform: translateY(-50%);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: center;
-    }
-    .about-points {
-      list-style: none;
-      display: grid;
-      gap: 18px;
-    }
-    .about-points li {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .about-points .check {
-      flex: 0 0 auto;
-      width: 26px; height: 26px;
-      border-radius: 8px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(34,211,238,0.2));
-      border: 1px solid var(--surface-border);
-      margin-top: 2px;
-    }
-    .about-points .check svg { width: 14px; height: 14px; }
-    .about-points strong { display: block; font-weight: 600; }
-    .about-points span { color: var(--muted); font-size: 0.95rem; }
-
-    /* ---------- Games ---------- */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      justify-items: center;
       gap: 22px;
-      margin-top: 48px;
+      grid-template: auto auto 66px / 100%;
+      align-items: start;
+      width: calc(var(--cell) * 4);
     }
-    .card {
-      position: relative;
-      padding: 28px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      overflow: hidden;
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
-    }
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(120% 80% at 50% 0%, rgba(99,102,241,0.12), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s var(--ease);
-      pointer-events: none;
-    }
-    .card:hover { transform: translateY(-6px); border-color: rgba(99,102,241,0.4); background: var(--surface-hover); }
-    .card:hover::after { opacity: 1; }
-
-    .card .icon {
-      width: 48px; height: 48px;
-      border-radius: 12px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, rgba(99,102,241,0.22), rgba(34,211,238,0.16));
-      border: 1px solid var(--surface-border);
-      margin-bottom: 18px;
-    }
-    .card .icon svg { width: 24px; height: 24px; }
-    .card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
-    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
-
-    .badge-soon {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      color: var(--accent);
-    }
-    .badge-soon .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-
-    /* ---------- Philosophy ---------- */
-    .philosophy { text-align: center; }
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
-      margin-top: 48px;
-      text-align: left;
-    }
-    .pillar {
-      padding: 32px 28px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
-    }
-    .pillar:hover { transform: translateY(-6px); border-color: rgba(139,92,246,0.4); }
-    .pillar .num {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      margin-bottom: 14px;
-    }
-    .pillar h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
-    .pillar p { color: var(--muted); font-size: 0.96rem; }
-
-    /* ---------- Contact ---------- */
-    .contact-card {
+    .sign {
+      max-width: 100%;
+      padding: 9px 20px 8px;
+      border-radius: 20px;
+      background: var(--pond);
+      font: 600 1.05rem/1.3 var(--round);
       text-align: center;
-      padding: 64px 32px;
-      border-radius: 24px;
-      background: linear-gradient(160deg, rgba(99,102,241,0.12), rgba(139,92,246,0.06));
-      border: 1px solid var(--surface-border);
-      position: relative;
-      overflow: hidden;
+      text-wrap: balance;
     }
-    .contact-card::before {
-      content: "";
+    .puzzle h2.sign { font-size: clamp(1.1rem, 5.2vw, 1.35rem); font-weight: 700; letter-spacing: 0; }
+    .board { position: relative; display: grid; grid-template-columns: repeat(4, var(--cell)); grid-auto-rows: var(--cell); }
+    .board button {
+      position: relative;
+      border: 0;
+      background: none;
+      color: #fff;
+      font: 800 calc(var(--cell) * 0.42) / 1 var(--round);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s var(--ease), opacity 0.25s;
+    }
+    .board button > img { position: absolute; z-index: -1; inset: 50% auto auto 50%; width: 118%; height: auto; max-width: none; transform: translate(-50%, -50%); }
+    .board button:hover { transform: scale(1.05); }
+    .board .swum { transform: scale(0.88); opacity: 0.55; }
+    .board .no { animation: no 0.35s; }
+    .board .plus { color: #143a1c; }
+    .board .times { color: #4d3203; }
+    .board .divide { color: #46130a; }
+    .board .lotus { color: #8a1245; }
+    .board .lotus > img { width: 138%; }
+    .board .lotus.open { color: transparent; }
+    .swimmer {
       position: absolute;
-      top: -50%; left: 50%; transform: translateX(-50%);
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(34,211,238,0.12), transparent 65%);
+      z-index: 2;
+      width: var(--cell);
+      height: var(--cell);
       pointer-events: none;
+      transition: transform 0.45s var(--ease);
     }
-    .contact-card h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; position: relative; }
-    .contact-card p { color: var(--muted); max-width: 480px; margin: 0 auto 30px; position: relative; }
-    .contact-email {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      position: relative;
+    .swimmer img { position: absolute; left: -26%; top: -26%; width: 152%; height: auto; transition: rotate 0.3s var(--ease); animation: sway 2.6s ease-in-out infinite; }
+    .swimmer b {
+      position: absolute;
+      inset: auto 0 -6%;
+      text-align: center;
+      font: 800 calc(var(--cell) * 0.34) / 1 var(--round);
+      -webkit-text-stroke: 7px var(--pond);
+      paint-order: stroke fill;
     }
-    .contact-email svg { width: 20px; height: 20px; }
+    @keyframes sway { 50% { translate: 0 3%; transform: rotate(3deg); } }
+    @keyframes no { 25% { translate: -5px; } 75% { translate: 5px; } }
 
-    /* ---------- Footer ---------- */
-    footer {
-      border-top: 1px solid var(--surface-border);
-      padding: 48px 0 40px;
-    }
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .footer-brand { display: flex; align-items: center; }
-    .footer-brand .footer-logo { height: 56px; width: auto; display: block; }
-    .footer-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
-    .footer-links a { color: var(--muted); font-size: 0.92rem; transition: color 0.2s var(--ease); }
-    .footer-links a:hover { color: var(--text); }
-    .footer-copy { color: var(--muted); font-size: 0.88rem; width: 100%; padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--surface-border); }
+    /* ---------- The games ---------- */
+    .game { padding: clamp(64px, 9vw, 116px) var(--edge); }
+    .about-game { display: grid; grid-template-columns: 5fr 7fr; gap: 20px 64px; }
+    .about-game p { max-width: 38em; }
+    .about-game p + p { margin-top: 14px; }
+    .about-game .actions { margin-top: 28px; }
+    .state { margin-top: 10px; color: var(--sun); font: 600 1.15rem/1.3 var(--round); }
 
-    /* ---------- Reveal animation ---------- */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-    }
-    .reveal.visible { opacity: 1; transform: none; }
+    #number-flow { background: linear-gradient(#0d5a60, var(--pond)); }
+    .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+    .places > li > img { width: 100%; height: auto; border-radius: 22px; }
+    .places h3 { margin: 18px 0 14px; font-size: 1.6rem; font-weight: 700; }
+    .family { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .family li { display: grid; grid-template-rows: 92px auto; justify-items: center; align-items: end; gap: 8px; text-align: center; font-size: 0.95rem; line-height: 1.3; }
+    .family li span { align-self: start; }
+    .family img { max-width: 92%; width: auto; max-height: 92px; height: auto; }
 
+    #roadsong { padding-top: 0; padding-left: 0; padding-right: 0; background: var(--dusk); }
+    .evening { width: 100%; height: clamp(300px, 56vw, 86vh); object-fit: cover; object-position: 50% 100%; }
+    #roadsong .about-game { padding: clamp(48px, 6vw, 76px) var(--edge) 0; }
+
+    /* ---------- Studio, contact ---------- */
+    #about { padding: clamp(72px, 10vw, 132px) var(--edge) 0; }
+    #about > p { max-width: 38em; margin-top: 22px; font-size: 1.15rem; color: #d5dbe8; }
+    .promises { margin-top: 56px; }
+    .promises li { display: grid; grid-template-columns: 5fr 7fr; gap: 6px 64px; align-items: baseline; padding: 26px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    .promises h3 { font-size: 1.7rem; font-weight: 700; }
+    .promises p { max-width: 38em; color: #d5dbe8; }
+    #contact { padding: clamp(72px, 9vw, 116px) var(--edge); }
+    #contact p { max-width: 34em; margin: 16px 0 26px; color: #d5dbe8; }
+
+    footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 30px var(--edge) 40px; border-top: 1px solid rgba(255, 255, 255, 0.16); color: #b6c0d4; font-size: 0.98rem; }
+    footer .brand { margin-right: auto; color: #fff; }
+    footer .brand svg { width: 60px; height: 30px; }
+    footer ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    footer li a { display: block; padding: 6px 0; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, 0.35); }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 1140px) {
+      header { gap: 18px; }
+      nav ul { gap: 18px; }
+      nav a { font-size: 1rem; }
+    }
+
+    /* ---------- Narrow: the bay on top, the pond below ---------- */
+    @media (max-width: 900px) {
+      header { padding-top: 16px; }
+      nav { display: none; }
+      .langs { margin-left: auto; }
+      .hero { min-height: 0; display: flex; flex-direction: column; background: linear-gradient(#0a5c8c, #0d74a7 340px); }
+      .hello { width: auto; padding: 100px var(--edge) 0; }
+      .bay { position: static; width: 100%; height: min(62vw, 440px); margin-top: -8px; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
+      .water { position: relative; margin-top: -34px; }
+      .pond, .shore { width: 100%; }
+      .pond { clip-path: url(#flow-tall); background-size: auto 130%; }
+      .pond::before { content: none; }
+      .shore .wide { display: none; }
+      .shore .tall { display: block; }
+      .puzzle { --cell: min(22vw, 124px); position: relative; inset: auto; transform: none; margin: 0 auto; padding: 76px 0 52px; }
+      .about-game, .promises li { grid-template-columns: 1fr; }
+      .places { grid-template-columns: 1fr; gap: 48px; max-width: 520px; margin-inline: auto; }
+      .evening { height: 92vw; max-height: 620px; object-position: 60% 100%; }
+    }
+    @media (max-width: 380px) {
+      .brand { font-size: 1.1rem; gap: 9px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .hero .badge .dot { animation: none; }
-      * { transition: none !important; }
-    }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 860px) {
-      .about-grid { grid-template-columns: 1fr; gap: 36px; }
-      .nav-links { display: none; }
-      section { padding: 72px 0; }
-    }
-    @media (max-width: 520px) {
-      .hero-grid { max-width: 320px; gap: 10px; }
-      .container { padding: 0 18px; }
-      .hero-actions .btn { flex: 1; }
+      *, *::before { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header id="header">
-    <div class="container nav">
-      <a class="brand" href="#top" aria-label="MindFlux Studio home">
-        <img class="logo" src="favicon.png" width="32" height="32" alt="" aria-hidden="true" />
-        MindFlux Studio
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#about" data-i18n="nav_about">About</a></li>
-          <li><a href="#games" data-i18n="nav_games">Games</a></li>
-          <li><a href="#philosophy" data-i18n="nav_philosophy">Philosophy</a></li>
-          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="nav-right">
-        <a class="btn btn-ghost" href="#contact" data-i18n="nav_contact">Contact</a>
-        <div class="lang-switch" id="langSwitch">
-          <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
-            <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-            <span id="langCurrent">EN</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language">
-            <li role="option" data-lang="en" aria-selected="true">English <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li>
-            <li role="option" data-lang="vi" aria-selected="false">Tiếng Việt <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li>
-          </ul>
-        </div>
-      </div>
+  <!-- Shapes used more than once -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="flow-wide" clipPathUnits="objectBoundingBox"><path d="M.09 0C.01 .14 0 .3 .09 .46C.18 .62 .18 .8 .03 1H1V0Z" /></clipPath>
+      <clipPath id="flow-tall" clipPathUnits="objectBoundingBox"><path d="M0 .075C.2 .005 .38 0 .56 .035C.74 .07 .86 .06 1 .015V1H0Z" /></clipPath>
+      <linearGradient id="mf-a" gradientUnits="userSpaceOnUse" x1="144" y1="0" x2="862" y2="0"><stop offset="0" stop-color="#8325f1" /><stop offset=".33" stop-color="#4944e9" /><stop offset=".62" stop-color="#1c87eb" /><stop offset="1" stop-color="#01e8e7" /></linearGradient>
+      <linearGradient id="mf-b" gradientUnits="userSpaceOnUse" x1="444" y1="386" x2="786" y2="190"><stop offset="0" stop-color="#4a45e8" /><stop offset=".5" stop-color="#2d6dfc" /><stop offset="1" stop-color="#00c6ea" /></linearGradient>
+      <path id="mf-m" d="M144 66A12 12 0 0 1 156 54C185.9 54.9 226.4 80.3 250 98C281 121.2 315.8 156.9 346 183C369.9 203.7 400.4 230.4 434.5 230.4C463.4 230.4 492.8 172.4 508 148.8C522 127.2 554.1 83.7 574 68.8C603.9 46.4 639 39 676 39H861.5C857.7 77.1 826 119 788 119H672C635.7 119 601.8 124.2 574 148.3C560 160.4 509.2 223.4 490 244C464.2 271.7 434.8 302 394 302C362.7 302 331.6 272.8 310 252.7C281.8 226.5 252.6 197.9 224 171V386H156A12 12 0 0 1 144 374Z" />
+      <path id="mf-f" d="M441 386C474.2 374.1 492.1 325.3 502 295.7C511.9 266.1 526.8 234.6 550 213C571.7 192.8 604.1 179 634 179H786C781.8 211.1 748.3 249 712 249H638C615.8 249 590.8 258.2 582 280.1C578.3 289.4 575.3 315.1 574 325.8C572.1 341.5 573.1 352.3 568 369C566.2 375 560.5 386 554 386Z" />
+    </defs>
+  </svg>
+
+  <header>
+    <a class="brand" href="#top">
+      <svg viewBox="144 37 720 351" fill="#fff" aria-hidden="true"><use href="#mf-m" /><use href="#mf-f" /></svg>
+      MindFlux Studio
+    </a>
+    <nav data-i18n-label="nav_label" aria-label="On this page">
+      <ul>
+        <li><a href="#number-flow">Number Flow</a></li>
+        <li><a href="#roadsong">Roadsong</a></li>
+        <li><a href="#about" data-i18n="nav_about">About us</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="langs" role="group" aria-label="Language / Ngôn ngữ">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero" id="hero">
-      <div class="container">
-        <span class="badge"><span class="dot" aria-hidden="true"></span> <span data-i18n="hero_badge">New studio · Games in development</span></span>
-        <h1><span class="gradient-text">MindFlux Studio</span></h1>
-        <p class="tagline" data-i18n="hero_tagline">Games that sharpen logic, memory, and problem-solving.</p>
-        <p class="desc" data-i18n="hero_desc">We craft thoughtful brain-training experiences for mobile — calm, elegant, and designed to make every challenge feel rewarding rather than noisy.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#games" data-i18n="hero_cta">Coming Soon</a>
-          <a class="btn btn-ghost" href="#contact" data-i18n="nav_contact">Contact</a>
+    <section class="hero">
+      <div class="hello">
+        <h1 data-i18n="hero_title">Calm games for your phone</h1>
+        <p data-i18n="hero_desc">Play for two minutes or for a whole evening. Take a drive with no destination, or lead a koi across a pond of numbers.</p>
+        <div class="actions">
+          <a class="button" href="https://play.google.com/store/apps/details?id=studio.mindflux.roadsong" data-i18n="hero_cta">Get Roadsong on Google Play</a>
         </div>
+      </div>
+      <img class="bay" src="roadsong.webp" width="1280" height="720" alt="Roadsong: a car on a coast road, junks with red sails in the bay" data-i18n-alt="bay_alt" fetchpriority="high" />
 
-        <!-- <figure class="hero-visual">
-          <div class="frame">
-            <img src="hero.png" width="1376" height="768" alt="Stylized neon circuit-board brain representing logic, memory, and problem-solving" fetchpriority="high" />
-          </div>
-        </figure> -->
+      <div class="water">
+        <div class="pond"></div>
+        <svg class="shore" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+          <g class="wide"><path class="foam" d="M.09 0C.01 .14 0 .3 .09 .46C.18 .62 .18 .8 .03 1" /><path class="line" d="M.09 0C.01 .14 0 .3 .09 .46C.18 .62 .18 .8 .03 1" /></g>
+          <g class="tall"><path class="foam" d="M0 .075C.2 .005 .38 0 .56 .035C.74 .07 .86 .06 1 .015" /><path class="line" d="M0 .075C.2 .005 .38 0 .56 .035C.74 .07 .86 .06 1 .015" /></g>
+        </svg>
+        <div class="puzzle">
+          <h2 class="sign" data-i18n="puzzle_title">Reach the lotus with exactly 6</h2>
+          <div class="board" id="board"></div>
+          <p class="sign" id="said" aria-live="polite">Tap a leaf next to the koi.</p>
+        </div>
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="reveal">
-            <span class="eyebrow" data-i18n="about_eyebrow">Our Mission</span>
-            <h2 class="section-title" data-i18n="about_title">Mental challenge, designed with intention.</h2>
-            <p class="section-lead" data-i18n="about_lead">MindFlux Studio builds brain-training games for people who love to think. Our mission is simple: turn cognitive challenge into a calm, satisfying daily habit — never overwhelming, never gimmicky. We believe a well-designed puzzle can be both relaxing and genuinely good for your mind.</p>
+    <section class="game" id="number-flow">
+      <div class="about-game">
+        <div>
+          <h2>Number Flow</h2>
+          <p class="state" data-i18n="numberflow_state">New version coming soon to Android</p>
+        </div>
+        <div>
+          <p data-i18n="numberflow_d">Lead a small animal across tiles like +3, −2, ×2 and ÷3. Every step changes the number it carries, and the goal only opens for exactly the right one.</p>
+          <p data-i18n="numberflow_d2">Wander at your own pace, race the clock, solve one board after another, or meet the daily puzzles, which are the same for everyone. You set the smallest and the largest number yourself, so it can be as easy or as hard as you like.</p>
+          <p data-i18n="numberflow_note"></p>
+          <div class="actions" id="numberflow-store" hidden>
+            <a class="button" href="https://play.google.com/store/apps/details?id=studio.mindflux.numberflow" data-i18n="store">Get it on Google Play</a>
           </div>
-          <ul class="about-points reveal">
-            <li>
-              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-              <div><strong data-i18n="about_p1_t">Cognitive challenges</strong><span data-i18n="about_p1_d">Puzzles tuned to stretch attention, reasoning, and recall — at a pace that respects you.</span></div>
-            </li>
-            <li>
-              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-              <div><strong data-i18n="about_p2_t">Logical thinking</strong><span data-i18n="about_p2_d">Clear rules and elegant mechanics that reward deduction over luck.</span></div>
-            </li>
-            <li>
-              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-              <div><strong data-i18n="about_p3_t">Learning through play</strong><span data-i18n="about_p3_d">Progress that feels natural, where every session quietly builds new skill.</span></div>
-            </li>
-            <li>
-              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-              <div><strong data-i18n="about_p4_t">Meaningful game design</strong><span data-i18n="about_p4_d">Minimal interfaces, no clutter — just the puzzle and your focus.</span></div>
-            </li>
+        </div>
+      </div>
+      <ul class="places">
+        <li>
+          <img src="art/place-pond.webp" width="1000" height="640" loading="lazy" alt="" />
+          <h3 data-i18n="pond">Lotus pond</h3>
+          <ul class="family">
+            <li><img src="art/pet-koi.webp" width="260" height="156" loading="lazy" alt="" /><span data-i18n="koi">Koi</span></li>
+            <li><img src="art/pet-duckling.webp" width="166" height="200" loading="lazy" alt="" /><span data-i18n="duckling">Duckling</span></li>
+            <li><img src="art/pet-frog.webp" width="166" height="200" loading="lazy" alt="" /><span data-i18n="frog">Green frog</span></li>
           </ul>
-        </div>
-      </div>
+        </li>
+        <li>
+          <img src="art/place-space.webp" width="1000" height="640" loading="lazy" alt="" />
+          <h3 data-i18n="space">Outer space</h3>
+          <ul class="family">
+            <li><img src="art/pet-alien.webp" width="175" height="200" loading="lazy" alt="" /><span data-i18n="alien">Little alien</span></li>
+            <li><img src="art/pet-robot.webp" width="149" height="200" loading="lazy" alt="" /><span data-i18n="robot">Wind-up robot</span></li>
+            <li><img src="art/pet-bunny.webp" width="167" height="200" loading="lazy" alt="" /><span data-i18n="bunny">Moon bunny</span></li>
+          </ul>
+        </li>
+        <li>
+          <img src="art/place-ice.webp" width="1000" height="640" loading="lazy" alt="" />
+          <h3 data-i18n="ice">Ice sea</h3>
+          <ul class="family">
+            <li><img src="art/pet-penguin.webp" width="166" height="200" loading="lazy" alt="" /><span data-i18n="penguin">Penguin</span></li>
+            <li><img src="art/pet-seal.webp" width="179" height="200" loading="lazy" alt="" /><span data-i18n="seal">Seal pup</span></li>
+            <li><img src="art/pet-bear.webp" width="175" height="200" loading="lazy" alt="" /><span data-i18n="bear">Polar bear cub</span></li>
+          </ul>
+        </li>
+      </ul>
     </section>
 
-    <!-- Games -->
-    <section id="games">
-      <div class="container">
-        <div class="reveal">
-          <span class="eyebrow" data-i18n="games_eyebrow">In Development</span>
-          <h2 class="section-title" data-i18n="games_title">Upcoming games</h2>
-          <p class="section-lead" data-i18n="games_lead">A growing collection of brain-training titles, each built around a single, satisfying idea.</p>
+    <section class="game" id="roadsong">
+      <img class="evening" src="art/road-evening.webp" width="1600" height="1199" loading="lazy" alt="Roadsong: a truck full of flowers in the evening rain, past heather and Highland cows" data-i18n-alt="evening_alt" />
+      <div class="about-game">
+        <div>
+          <h2>Roadsong</h2>
+          <p class="state" data-i18n="roadsong_state">Out now on Android</p>
         </div>
-        <div class="cards">
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
-            <h3>Sudoku</h3>
-            <p data-i18n="game_sudoku_d">The timeless number-placement puzzle, reimagined with a clean, distraction-free board and smart difficulty curves.</p>
-            <span class="badge-soon"><span class="dot" aria-hidden="true"></span> <span data-i18n="badge_soon">Coming Soon</span></span>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-            <h3>Number Flow</h3>
-            <p data-i18n="game_numberflow_d">Connect and balance sequences in a flowing number puzzle that rewards pattern recognition and quick arithmetic.</p>
-            <span class="badge-soon"><span class="dot" aria-hidden="true"></span> <span data-i18n="badge_soon">Coming Soon</span></span>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-            <h3>Memory Match</h3>
-            <p data-i18n="game_memory_d">Train working memory with elegant matching challenges that grow as you do — focus, recall, repeat.</p>
-            <span class="badge-soon"><span class="dot" aria-hidden="true"></span> <span data-i18n="badge_soon">Coming Soon</span></span>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/><circle cx="14.5" cy="14.5" r="1.6" fill="#8B5CF6" stroke="none"/></svg></div>
-            <h3>Logic Grid</h3>
-            <p data-i18n="game_logic_d">Deduce the solution from a set of clues in a pure logic puzzle built for deliberate, satisfying reasoning.</p>
-            <span class="badge-soon"><span class="dot" aria-hidden="true"></span> <span data-i18n="badge_soon">Coming Soon</span></span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Philosophy -->
-    <section id="philosophy" class="philosophy">
-      <div class="container">
-        <div class="reveal">
-          <span class="eyebrow" data-i18n="phil_eyebrow">Our Philosophy</span>
-          <h2 class="section-title" data-i18n="phil_title">Three principles behind every game</h2>
-          <p class="section-lead" style="margin-inline:auto;" data-i18n="phil_lead">We design around how people actually think, learn, and enjoy progress over time.</p>
-        </div>
-        <div class="pillars">
-          <div class="pillar reveal">
-            <div class="num">01</div>
-            <h3 data-i18n="phil_1_t">Think Deeply</h3>
-            <p data-i18n="phil_1_d">Every puzzle invites genuine reasoning. We favor depth over speed, giving your mind room to explore and discover.</p>
-          </div>
-          <div class="pillar reveal">
-            <div class="num">02</div>
-            <h3 data-i18n="phil_2_t">Learn Naturally</h3>
-            <p data-i18n="phil_2_d">Skills build quietly through play. No lectures, no pressure — just steady, satisfying improvement you can feel.</p>
-          </div>
-          <div class="pillar reveal">
-            <div class="num">03</div>
-            <h3 data-i18n="phil_3_t">Enjoy Progress</h3>
-            <p data-i18n="phil_3_d">Thoughtful pacing and clear feedback turn each solved challenge into a small, real moment of accomplishment.</p>
+        <div>
+          <p data-i18n="roadsong_d">The car follows a winding road by itself. Tilt your phone or touch the screen to steer, and watch sunrise turn into a starry night. You can't lose, nothing is timed, and there are no ads.</p>
+          <p data-i18n="roadsong_d2">Two journeys are free, with eleven regions from desert dunes to Ha Long Bay. Iceland, the Alps and Scotland are one-time purchases.</p>
+          <p data-i18n="roadsong_note"></p>
+          <div class="actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=studio.mindflux.roadsong" data-i18n="store">Get it on Google Play</a>
+            <a class="link" href="https://roadsong.mindflux.studio/" data-i18n="roadsong_site">Visit the Roadsong site</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <section id="about">
+      <h2 data-i18n="about_title">Games that fit into your day</h2>
+      <p data-i18n="about_lead">We make games for a bus ride, a lunch break or the last half hour before bed. Some evenings you want a view and your own music. Other times you want a small problem to solve. We're making a game for each.</p>
+      <ul class="promises">
+        <li>
+          <h3 data-i18n="promise_1_t">No ads</h3>
+          <p data-i18n="promise_1_d">There are none in Roadsong and none in the new Number Flow.</p>
+        </li>
+        <li>
+          <h3 data-i18n="promise_2_t">No surprises when you pay</h3>
+          <p data-i18n="promise_2_d">You choose what you want, see the price and pay once. No subscriptions, no random boxes.</p>
+        </li>
+        <li>
+          <h3 data-i18n="promise_3_t">Play when you feel like it</h3>
+          <p data-i18n="promise_3_d">No daily check-ins. At most one gentle reminder a day, and you can turn it off. Take a break for as long as you like and you won't lose anything.</p>
+        </li>
+      </ul>
+    </section>
+
     <section id="contact">
-      <div class="container">
-        <div class="contact-card reveal">
-          <h2 data-i18n="contact_title">Let's connect</h2>
-          <p data-i18n="contact_desc">Questions, press, partnerships, or feedback — we'd love to hear from you. Reach out anytime.</p>
-          <a class="contact-email btn btn-primary" href="mailto:mono.workplace@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-            mono.workplace@gmail.com
-          </a>
-        </div>
-      </div>
+      <h2 data-i18n="contact_title">Write to us</h2>
+      <p data-i18n="contact_desc">Found a bug, have an idea, or want to write about one of our games? Send us an email.</p>
+      <a class="button" href="mailto:mono.workplace@gmail.com">mono.workplace@gmail.com</a>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <img class="footer-logo" src="logo-dark.png" width="995" height="676" alt="MindFlux Studio" />
-        </div>
-        <ul class="footer-links">
-          <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
-          <li><a href="terms.html" data-i18n="footer_terms">Terms of Service</a></li>
-          <li><a href="mailto:mono.workplace@gmail.com" data-i18n="nav_contact">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-copy">
-        © <span id="year">2026</span> MindFlux Studio. <span data-i18n="footer_rights">All rights reserved.</span>
-      </div>
-    </div>
+    <a class="brand" href="#top">
+      <svg viewBox="144 37 720 351" aria-hidden="true"><use href="#mf-m" fill="url(#mf-a)" /><use href="#mf-f" fill="url(#mf-b)" /></svg>
+      MindFlux Studio
+    </a>
+    <ul>
+      <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+      <li><a href="terms.html" data-i18n="footer_terms">Terms of Service</a></li>
+    </ul>
+    <span>© <span id="year">2026</span> MindFlux Studio</span>
   </footer>
 
   <script>
-    // ---------- Internationalization (EN / VI) ----------
-    const I18N = {
+    // Change to true on the day version 11 of Number Flow can be downloaded from Google Play:
+    // the page then says that it is out and shows the button.
+    const NUMBER_FLOW_IS_OUT = false;
+
+    const WORDS = {
       en: {
-        __title: "MindFlux Studio — Brain-Training Games for Logic, Memory & Problem-Solving",
-        __desc: "MindFlux Studio creates thoughtful mobile brain-training games that sharpen logic, memory, and problem-solving. Sudoku, number puzzles, memory training, and more.",
-        nav_about: "About", nav_games: "Games", nav_philosophy: "Philosophy", nav_contact: "Contact",
-        hero_badge: "New studio · Games in development",
-        hero_tagline: "Games that sharpen logic, memory, and problem-solving.",
-        hero_desc: "We craft thoughtful brain-training experiences for mobile — calm, elegant, and designed to make every challenge feel rewarding rather than noisy.",
-        hero_cta: "Coming Soon",
-        about_eyebrow: "Our Mission",
-        about_title: "Mental challenge, designed with intention.",
-        about_lead: "MindFlux Studio builds brain-training games for people who love to think. Our mission is simple: turn cognitive challenge into a calm, satisfying daily habit — never overwhelming, never gimmicky. We believe a well-designed puzzle can be both relaxing and genuinely good for your mind.",
-        about_p1_t: "Cognitive challenges", about_p1_d: "Puzzles tuned to stretch attention, reasoning, and recall — at a pace that respects you.",
-        about_p2_t: "Logical thinking", about_p2_d: "Clear rules and elegant mechanics that reward deduction over luck.",
-        about_p3_t: "Learning through play", about_p3_d: "Progress that feels natural, where every session quietly builds new skill.",
-        about_p4_t: "Meaningful game design", about_p4_d: "Minimal interfaces, no clutter — just the puzzle and your focus.",
-        games_eyebrow: "In Development",
-        games_title: "Upcoming games",
-        games_lead: "A growing collection of brain-training titles, each built around a single, satisfying idea.",
-        game_sudoku_d: "The timeless number-placement puzzle, reimagined with a clean, distraction-free board and smart difficulty curves.",
-        game_numberflow_d: "Connect and balance sequences in a flowing number puzzle that rewards pattern recognition and quick arithmetic.",
-        game_memory_d: "Train working memory with elegant matching challenges that grow as you do — focus, recall, repeat.",
-        game_logic_d: "Deduce the solution from a set of clues in a pure logic puzzle built for deliberate, satisfying reasoning.",
-        badge_soon: "Coming Soon",
-        phil_eyebrow: "Our Philosophy",
-        phil_title: "Three principles behind every game",
-        phil_lead: "We design around how people actually think, learn, and enjoy progress over time.",
-        phil_1_t: "Think Deeply", phil_1_d: "Every puzzle invites genuine reasoning. We favor depth over speed, giving your mind room to explore and discover.",
-        phil_2_t: "Learn Naturally", phil_2_d: "Skills build quietly through play. No lectures, no pressure — just steady, satisfying improvement you can feel.",
-        phil_3_t: "Enjoy Progress", phil_3_d: "Thoughtful pacing and clear feedback turn each solved challenge into a small, real moment of accomplishment.",
-        contact_title: "Let's connect",
-        contact_desc: "Questions, press, partnerships, or feedback — we'd love to hear from you. Reach out anytime.",
-        footer_privacy: "Privacy Policy", footer_terms: "Terms of Service", footer_rights: "All rights reserved."
+        __title: "MindFlux Studio: calm games for your phone",
+        __desc: "MindFlux Studio makes calm mobile games without ads: Roadsong, an endless relaxing drive, and Number Flow, a number puzzle with a koi, a penguin and seven more characters.",
+        nav_label: "On this page",
+        nav_about: "About us",
+        nav_contact: "Contact",
+        hero_title: "Calm games for your phone",
+        hero_desc: "Play for two minutes or for a whole evening. Take a drive with no destination, or lead a koi across a pond of numbers.",
+        hero_cta: "Get Roadsong on Google Play",
+        bay_alt: "Roadsong: a car on a coast road, junks with red sails in the bay",
+        puzzle_title: "Reach the lotus with exactly 6",
+        puzzle_start: "Tap a leaf next to the koi.",
+        puzzle_far: "The koi swims to the next leaf only, not across a corner.",
+        puzzle_uneven: "{v} can't be divided evenly by {k}.",
+        puzzle_wrong: "The lotus opens for 6, not for {v}. Tap an earlier leaf to go back.",
+        puzzle_won: "Exactly 6! Tap the lotus to play again.",
+        puzzle_lotus: "Lotus, needs exactly 6",
+        puzzle_origin: "Start, 7",
+        numberflow_state: NUMBER_FLOW_IS_OUT ? "Out now on Android" : "New version coming soon to Android",
+        numberflow_d: "Lead a small animal across tiles like +3, −2, ×2 and ÷3. Every step changes the number it carries, and the goal only opens for exactly the right one.",
+        numberflow_d2: "Wander at your own pace, race the clock, solve one board after another, or meet the daily puzzles, which are the same for everyone. You set the smallest and the largest number yourself, so it can be as easy or as hard as you like.",
+        numberflow_note: "",
+        pond: "Lotus pond", koi: "Koi", duckling: "Duckling", frog: "Green frog",
+        space: "Outer space", alien: "Little alien", robot: "Wind-up robot", bunny: "Moon bunny",
+        ice: "Ice sea", penguin: "Penguin", seal: "Seal pup", bear: "Polar bear cub",
+        store: "Get it on Google Play",
+        roadsong_state: "Out now on Android",
+        roadsong_d: "The car follows a winding road by itself. Tilt your phone or touch the screen to steer, and watch sunrise turn into a starry night. You can't lose, nothing is timed, and there are no ads.",
+        roadsong_d2: "Two journeys are free, with eleven regions from desert dunes to Ha Long Bay. Iceland, the Alps and Scotland are one-time purchases.",
+        roadsong_note: "",
+        roadsong_site: "Visit the Roadsong site",
+        evening_alt: "Roadsong: a truck full of flowers in the evening rain, past heather and Highland cows",
+        about_title: "Games that fit into your day",
+        about_lead: "We make games for a bus ride, a lunch break or the last half hour before bed. Some evenings you want a view and your own music. Other times you want a small problem to solve. We're making a game for each.",
+        promise_1_t: "No ads",
+        promise_1_d: "There are none in Roadsong and none in the new Number Flow.",
+        promise_2_t: "No surprises when you pay",
+        promise_2_d: "You choose what you want, see the price and pay once. No subscriptions, no random boxes.",
+        promise_3_t: "Play when you feel like it",
+        promise_3_d: "No daily check-ins. At most one gentle reminder a day, and you can turn it off. Take a break for as long as you like and you won't lose anything.",
+        contact_title: "Write to us",
+        contact_desc: "Found a bug, have an idea, or want to write about one of our games? Send us an email.",
+        footer_privacy: "Privacy Policy",
+        footer_terms: "Terms of Service"
       },
       vi: {
-        __title: "MindFlux Studio — Trò chơi rèn luyện trí não cho tư duy logic, trí nhớ & giải quyết vấn đề",
-        __desc: "MindFlux Studio tạo ra những trò chơi rèn luyện trí não tinh tế giúp rèn tư duy logic, trí nhớ và khả năng giải quyết vấn đề. Sudoku, câu đố số, rèn luyện trí nhớ và nhiều hơn nữa.",
-        nav_about: "Giới thiệu", nav_games: "Trò chơi", nav_philosophy: "Triết lý", nav_contact: "Liên hệ",
-        hero_badge: "Studio mới · Trò chơi đang phát triển",
-        hero_tagline: "Trò chơi rèn luyện tư duy logic, trí nhớ và khả năng giải quyết vấn đề.",
-        hero_desc: "Chúng tôi tạo ra những trải nghiệm rèn luyện trí não tinh tế cho thiết bị di động — nhẹ nhàng, thanh lịch và được thiết kế để mỗi thử thách đều mang lại cảm giác xứng đáng thay vì ồn ào.",
-        hero_cta: "Sắp ra mắt",
-        about_eyebrow: "Sứ mệnh của chúng tôi",
-        about_title: "Thử thách trí tuệ, được thiết kế có chủ đích.",
-        about_lead: "MindFlux Studio xây dựng những trò chơi rèn luyện trí não dành cho những người yêu thích tư duy. Sứ mệnh của chúng tôi rất đơn giản: biến thử thách trí tuệ thành một thói quen hằng ngày nhẹ nhàng và thỏa mãn — không bao giờ gây quá tải hay chiêu trò. Chúng tôi tin rằng một câu đố được thiết kế tốt có thể vừa thư giãn vừa thực sự tốt cho trí óc của bạn.",
-        about_p1_t: "Thử thách nhận thức", about_p1_d: "Những câu đố được tinh chỉnh để rèn luyện sự tập trung, khả năng suy luận và ghi nhớ — với nhịp độ tôn trọng bạn.",
-        about_p2_t: "Tư duy logic", about_p2_d: "Luật chơi rõ ràng và cơ chế tinh tế, đề cao suy luận hơn may rủi.",
-        about_p3_t: "Học hỏi qua trò chơi", about_p3_d: "Sự tiến bộ diễn ra tự nhiên, nơi mỗi lượt chơi âm thầm bồi đắp kỹ năng mới.",
-        about_p4_t: "Thiết kế trò chơi ý nghĩa", about_p4_d: "Giao diện tối giản, không rườm rà — chỉ còn câu đố và sự tập trung của bạn.",
-        games_eyebrow: "Đang phát triển",
-        games_title: "Trò chơi sắp ra mắt",
-        games_lead: "Bộ sưu tập trò chơi rèn luyện trí não ngày càng mở rộng, mỗi tựa game xoay quanh một ý tưởng thỏa mãn duy nhất.",
-        game_sudoku_d: "Câu đố điền số kinh điển, được tái hiện với bàn chơi gọn gàng, không xao nhãng và độ khó được điều chỉnh thông minh.",
-        game_numberflow_d: "Kết nối và cân bằng các chuỗi số trong một câu đố uyển chuyển, đề cao khả năng nhận diện quy luật và tính nhẩm nhanh.",
-        game_memory_d: "Rèn luyện trí nhớ làm việc với những thử thách ghép cặp tinh tế, nâng dần theo bạn — tập trung, ghi nhớ, lặp lại.",
-        game_logic_d: "Suy luận ra lời giải từ tập hợp manh mối trong một câu đố logic thuần túy, dành cho lối tư duy chậm rãi và thỏa mãn.",
-        badge_soon: "Sắp ra mắt",
-        phil_eyebrow: "Triết lý của chúng tôi",
-        phil_title: "Ba nguyên tắc đằng sau mỗi trò chơi",
-        phil_lead: "Chúng tôi thiết kế dựa trên cách con người thực sự tư duy, học hỏi và tận hưởng sự tiến bộ theo thời gian.",
-        phil_1_t: "Tư duy sâu sắc", phil_1_d: "Mỗi câu đố khơi gợi sự suy luận thực thụ. Chúng tôi đề cao chiều sâu hơn tốc độ, cho trí óc bạn không gian để khám phá.",
-        phil_2_t: "Học một cách tự nhiên", phil_2_d: "Kỹ năng được bồi đắp âm thầm qua trò chơi. Không giáo điều, không áp lực — chỉ có sự tiến bộ đều đặn và đáng hài lòng mà bạn cảm nhận được.",
-        phil_3_t: "Tận hưởng tiến bộ", phil_3_d: "Nhịp độ hợp lý và phản hồi rõ ràng biến mỗi thử thách được giải thành một khoảnh khắc thành tựu nhỏ nhưng thật sự.",
-        contact_title: "Hãy kết nối",
-        contact_desc: "Câu hỏi, báo chí, hợp tác hay góp ý — chúng tôi luôn mong được lắng nghe bạn. Hãy liên hệ bất cứ lúc nào.",
-        footer_privacy: "Chính sách bảo mật", footer_terms: "Điều khoản dịch vụ", footer_rights: "Bảo lưu mọi quyền."
+        __title: "MindFlux Studio | Game nhẹ nhàng trên điện thoại",
+        __desc: "MindFlux Studio làm game di động nhẹ nhàng, không quảng cáo: Roadsong, game lái xe ngắm cảnh, và Number Flow, game giải đố tính nhẩm với cá koi, chim cánh cụt và bảy nhân vật khác.",
+        nav_label: "Trong trang này",
+        nav_about: "Về chúng tôi",
+        nav_contact: "Liên hệ",
+        hero_title: "Những tựa game nhẹ nhàng cho lúc rảnh rỗi",
+        hero_desc: "Lái xe ngắm cảnh, chẳng cần biết sẽ đi đâu. Hoặc dẫn cá koi qua ao sen, vừa đi vừa tính nhẩm. Rảnh vài phút hay rảnh cả tối đều chơi được.",
+        hero_cta: "Xem Roadsong trên Google Play",
+        bay_alt: "Roadsong: ô tô chạy trên đường ven biển, thuyền buồm đỏ trong vịnh",
+        puzzle_title: "Tới bông sen với đúng số 6",
+        puzzle_start: "Chạm vào chiếc lá cạnh cá koi.",
+        puzzle_far: "Cá koi chỉ bơi sang lá ngay bên cạnh, không bơi chéo.",
+        puzzle_uneven: "{v} không chia hết cho {k}.",
+        puzzle_wrong: "Bông sen chỉ nở với số 6, bạn đang có {v}. Chạm vào lá đã qua để quay lại.",
+        puzzle_won: "Đúng số 6 rồi! Chạm vào bông sen để chơi lại.",
+        puzzle_lotus: "Bông sen, cần đúng số 6",
+        puzzle_origin: "Điểm xuất phát, số 7",
+        numberflow_state: NUMBER_FLOW_IS_OUT ? "Đã có trên Android" : "Bản mới sắp ra mắt trên Android",
+        numberflow_d: "Mỗi ô trên đường là một phép tính: +3, −2, ×2, ÷3. Bạn dẫn một con vật nhỏ đi qua từng ô, con số của nó thay đổi theo, và phải về đích với đúng con số yêu cầu.",
+        numberflow_d2: "Thích thong thả thì chơi Rong ruổi, thích gay cấn thì vào Bứt tốc, còn Tìm đường là giải từng bảng một. Mỗi ngày còn có câu đố mới, ai cũng giải chung một đề. Bạn tự đặt số nhỏ nhất và số lớn nhất, nên dễ hay khó là tuỳ bạn.",
+        numberflow_note: NUMBER_FLOW_IS_OUT ? "Game hiện chưa phát hành tại Việt Nam." : "",
+        pond: "Ao sen", koi: "Cá koi", duckling: "Vịt con", frog: "Ếch xanh",
+        space: "Vũ trụ", alien: "Người ngoài hành tinh", robot: "Rô-bốt dây cót", bunny: "Thỏ Ngọc",
+        ice: "Mặt băng", penguin: "Chim cánh cụt", seal: "Hải cẩu con", bear: "Gấu trắng con",
+        store: "Xem trên Google Play",
+        roadsong_state: "Đã có trên Android",
+        roadsong_d: "Cứ lên xe là đi, không cần đích đến. Xe tự chạy, bạn chỉ việc nghiêng máy hoặc chạm màn hình để đánh lái, rồi thong thả ngắm trời chuyển từ bình minh sang đêm đầy sao. Không thắng thua, không tính giờ, không quảng cáo.",
+        roadsong_d2: "Có sẵn hai hành trình miễn phí với 11 vùng, trong đó có Hà Giang, vịnh Hạ Long và đèo Hải Vân. Muốn đi xa hơn thì có Iceland, dãy Alps và Scotland, mỗi hành trình chỉ cần mua một lần.",
+        roadsong_note: "Game hiện chưa phát hành tại Việt Nam.",
+        roadsong_site: "Trang web Roadsong",
+        evening_alt: "Roadsong: xe tải chở đầy hoa trong mưa chiều, hai bên là hoa thạch nam và bò cao nguyên",
+        about_title: "Mở ra là chơi, bận thì cất đi",
+        about_lead: "MindFlux Studio làm game cho những lúc rảnh trong ngày: ngồi xe buýt, nghỉ trưa, hay nằm nghỉ trước khi ngủ. Hôm nào muốn thả lỏng thì lái xe ngắm cảnh, bật bản nhạc mình thích. Hôm nào muốn động não một chút thì giải vài câu đố.",
+        promise_1_t: "Không quảng cáo",
+        promise_1_d: "Roadsong không có quảng cáo. Number Flow bản mới cũng vậy.",
+        promise_2_t: "Mua bán rõ ràng",
+        promise_2_d: "Thích món nào thì mua món đó, giá ghi sẵn, trả tiền một lần. Không thu phí hằng tháng, không bán hộp quà ngẫu nhiên.",
+        promise_3_t: "Chơi lúc nào tuỳ bạn",
+        promise_3_d: "Không bắt điểm danh. Mỗi ngày nhắc nhẹ nhiều nhất một lần, không thích thì tắt đi. Nghỉ bao lâu cũng không mất gì.",
+        contact_title: "Liên hệ",
+        contact_desc: "Bạn gặp lỗi, muốn góp ý, hay cần thông tin để viết bài về game? Cứ gửi email cho chúng tôi.",
+        footer_privacy: "Chính sách bảo mật",
+        footer_terms: "Điều khoản dịch vụ"
       }
     };
-    const SUPPORTED = ['en', 'vi'];
-    const LANG_LABEL = { en: 'EN', vi: 'VI' };
 
-    function applyLang(lang) {
-      if (!SUPPORTED.includes(lang)) lang = 'en';
-      const dict = I18N[lang];
+    // ---------- The puzzle: a small board of Number Flow ----------
+    const COLUMNS = 4;
+    const FROM = { cell: 8, value: 7 };
+    const LOTUS = { cell: 3, value: 6 };
+    const LEAVES = ['+5', '−5', '−4', '', '+3', '×2', '−2', '÷3', '', '+3', '×2', '+1'];
+    const KINDS = { '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divide' };
+
+    const board = document.getElementById('board');
+    const said = document.getElementById('said');
+    let words = WORDS.en;
+    let way = [FROM];
+    let message = ['puzzle_start'];
+    let turn = 0;
+
+    const cells = LEAVES.map((leaf, cell) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const kind = cell === LOTUS.cell ? 'lotus' : KINDS[leaf[0]];
+      if (kind) {
+        button.className = kind;
+        button.innerHTML = `<img src="art/${kind === 'lotus' ? 'lotus' : 'leaf-' + kind}.webp" alt="" width="260" height="260" />`;
+        button.append(cell === LOTUS.cell ? String(LOTUS.value) : leaf);
+      }
+      button.addEventListener('click', () => step(cell));
+      board.append(button);
+      return button;
+    });
+    const swimmer = document.createElement('div');
+    swimmer.className = 'swimmer';
+    swimmer.innerHTML = '<img src="art/koi.webp" alt="" width="420" height="420" /><b></b>';
+    board.append(swimmer);
+
+    function after(value, leaf) {
+      const by = Number(leaf.slice(1));
+      switch (leaf[0]) {
+        case '+': return value + by;
+        case '−': return value - by;
+        case '×': return value * by;
+        case '÷': return value / by;
+      }
+    }
+
+    const won = () => way[way.length - 1].cell === LOTUS.cell;
+
+    /** Why the koi cannot go there, or nothing when it did. */
+    function refusal(cell, here) {
+      const [dx, dy] = [(cell % COLUMNS) - (here.cell % COLUMNS), Math.floor(cell / COLUMNS) - Math.floor(here.cell / COLUMNS)];
+      if (Math.abs(dx) + Math.abs(dy) !== 1) return ['puzzle_far'];
+      if (cell === LOTUS.cell && here.value !== LOTUS.value) return ['puzzle_wrong', { v: here.value }];
+      const value = cell === LOTUS.cell ? here.value : after(here.value, LEAVES[cell]);
+      if (!Number.isInteger(value)) return ['puzzle_uneven', { v: here.value, k: LEAVES[cell].slice(1) }];
+      // The shorter way round, so that the koi never spins.
+      const wanted = (Math.atan2(dy, dx) * 180) / Math.PI;
+      turn += ((((wanted - turn) % 360) + 540) % 360) - 180;
+      way.push({ cell, value });
+      message = won() ? ['puzzle_won'] : ['sum', { v: here.value, leaf: LEAVES[cell], sum: value }];
+    }
+
+    function step(cell) {
+      const back = way.findIndex((stop) => stop.cell === cell);
+      if (won()) {
+        way = [FROM];
+        turn = 0;
+        message = ['puzzle_start'];
+      } else if (back >= 0) {
+        way = way.slice(0, back + 1);
+        message = ['puzzle_start'];
+      } else {
+        const why = refusal(cell, way[way.length - 1]);
+        if (why) {
+          message = why;
+          cells[cell].classList.remove('no');
+          void cells[cell].offsetWidth; // Lets the shake start again.
+          cells[cell].classList.add('no');
+        }
+      }
+      show();
+    }
+
+    const signed = (value) => String(value).replace('-', '−');
+
+    function show() {
+      const here = way[way.length - 1];
+      const [key, fill = {}] = message;
+      const text = key === 'sum' ? '{v} {leaf} = {sum}' : words[key];
+      said.textContent = text.replace(/\{(\w+)\}/g, (_, name) => signed(fill[name]).replace(/^([+−×÷])(\d)/, name === 'leaf' ? '$1 $2' : '$1$2'));
+      cells.forEach((button, cell) => {
+        const passed = way.some((stop) => stop.cell === cell) && cell !== LOTUS.cell;
+        button.classList.toggle('swum', passed);
+        button.setAttribute('aria-label', cell === LOTUS.cell ? words.puzzle_lotus : cell === FROM.cell ? words.puzzle_origin : LEAVES[cell]);
+      });
+      cells[LOTUS.cell].classList.toggle('open', won());
+      cells[LOTUS.cell].querySelector('img').src = won() ? 'art/lotus-open.webp' : 'art/lotus.webp';
+      swimmer.style.transform = `translate(${(here.cell % COLUMNS) * 100}%, ${Math.floor(here.cell / COLUMNS) * 100}%)`;
+      swimmer.querySelector('img').style.rotate = `${turn}deg`;
+      swimmer.querySelector('b').textContent = signed(here.value);
+    }
+
+    // ---------- Language ----------
+    const langButtons = [...document.querySelectorAll('[data-lang]')];
+
+    function speak(lang) {
+      words = WORDS[lang];
       document.documentElement.lang = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (dict[k] != null) el.textContent = dict[k];
-      });
-      if (dict.__title) document.title = dict.__title;
-      const md = document.querySelector('meta[name="description"]');
-      if (md && dict.__desc) md.setAttribute('content', dict.__desc);
-      const cur = document.getElementById('langCurrent');
-      if (cur) cur.textContent = LANG_LABEL[lang];
-      document.querySelectorAll('#langMenu li').forEach(li => {
-        li.setAttribute('aria-selected', li.getAttribute('data-lang') === lang ? 'true' : 'false');
-      });
-      try { localStorage.setItem('mf-lang', lang); } catch (e) {}
+      document.title = words.__title;
+      document.querySelector('meta[name="description"]').content = words.__desc;
+      for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = words[el.dataset.i18n];
+      for (const el of document.querySelectorAll('[data-i18n-alt]')) el.alt = words[el.dataset.i18nAlt];
+      for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', words[el.dataset.i18nLabel]);
+      for (const button of langButtons) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+      show();
     }
 
-    // Initial language: stored choice -> browser preference -> English
-    let initialLang = 'en';
-    try {
-      const stored = localStorage.getItem('mf-lang');
-      if (stored && SUPPORTED.includes(stored)) initialLang = stored;
-      else if ((navigator.language || '').toLowerCase().startsWith('vi')) initialLang = 'vi';
-    } catch (e) {}
-    applyLang(initialLang);
+    for (const button of langButtons) {
+      button.addEventListener('click', () => {
+        speak(button.dataset.lang);
+        // The privacy and terms pages read the same choice.
+        try { localStorage.setItem('mf-lang', button.dataset.lang); } catch { /* private window */ }
+      });
+    }
 
-    // Switcher interactions
-    const langSwitch = document.getElementById('langSwitch');
-    const langBtn = document.getElementById('langBtn');
-    const langMenu = document.getElementById('langMenu');
-    function closeLangMenu() { langSwitch.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); }
-    langBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = langSwitch.classList.toggle('open');
-      langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    langMenu.querySelectorAll('li').forEach(li => {
-      li.addEventListener('click', () => { applyLang(li.getAttribute('data-lang')); closeLangMenu(); });
-    });
-    document.addEventListener('click', (e) => { if (!langSwitch.contains(e.target)) closeLangMenu(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLangMenu(); });
+    let chosen = null;
+    try { chosen = localStorage.getItem('mf-lang'); } catch { /* private window */ }
+    speak(chosen in WORDS ? chosen : navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en');
 
-    // Current year
+    document.getElementById('numberflow-store').hidden = !NUMBER_FLOW_IS_OUT;
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Sticky header shadow
-    const header = document.getElementById('header');
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    // Scroll reveal
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reveals = document.querySelectorAll('.reveal');
-    if (reduced || !('IntersectionObserver' in window)) {
-      reveals.forEach(el => el.classList.add('visible'));
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      reveals.forEach(el => io.observe(el));
-    }
   </script>
 </body>
 </html>
