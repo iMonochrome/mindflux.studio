@@ -43,13 +43,14 @@
     :root {
       --sky: #0c6a9c;
       --pond: #0a4247;
-      --dusk: #2f2223;
+      --heather: #46364f;
       --night: #0b1020;
       --sun: #ffd95a;
       --ink: #17212b;
       --edge: max(24px, calc((100vw - 1240px) / 2));
       --round: "Baloo 2", "Segoe UI", system-ui, sans-serif;
       --ease: cubic-bezier(0.3, 0.9, 0.3, 1);
+      --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -133,14 +134,18 @@
       object-position: 50% 100%;
       -webkit-mask-image: linear-gradient(transparent, #000 30%);
       mask-image: linear-gradient(transparent, #000 30%);
+      transform-origin: 50% 60%;
+      animation: ahead 16s ease-in-out infinite;
     }
     .pond, .shore { position: absolute; top: 0; right: 0; width: 54%; height: 100%; }
-    .pond { clip-path: url(#flow-wide); background: #1b8a8f url(art/pond.webp) 60% 100% / cover; }
+    .pond { clip-path: url(#flow-wide); background: #1b8a8f; }
+    .pond::before { content: ""; position: absolute; inset: -4%; background: url(art/pond.webp) 60% 100% / cover; animation: drift 14s ease-in-out infinite; }
     /* Deeper water under the header, so that its words stay readable. */
-    .pond::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(rgba(6, 50, 58, 0.85), transparent); }
+    .pond::after { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(rgba(6, 50, 58, 0.85), transparent); }
     .shore path { fill: none; stroke: #fff; vector-effect: non-scaling-stroke; }
-    .shore .foam { stroke-width: 14px; opacity: 0.3; }
-    .shore .line { stroke-width: 5px; opacity: 0.95; }
+    .foam { --lap: -6px 0; animation: lap 5s ease-in-out infinite; }
+    .foam path { stroke-width: 14px; opacity: 0.32; }
+    .line path { stroke-width: 5px; opacity: 0.95; }
     .shore .tall { display: none; }
 
     .hello { position: relative; z-index: 2; width: 46%; padding: clamp(104px, 14vh, 150px) 0 0 var(--edge); }
@@ -182,8 +187,9 @@
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       transition: transform 0.25s var(--ease), opacity 0.25s;
+      animation: pop 0.6s var(--spring) calc(var(--i) * 45ms + 0.2s) backwards;
     }
-    .board button > img { position: absolute; z-index: -1; inset: 50% auto auto 50%; width: 118%; height: auto; max-width: none; transform: translate(-50%, -50%); }
+    .board button > img { animation: float 5s ease-in-out calc(var(--i) * -1.7s) infinite; position: absolute; z-index: -1; inset: 50% auto auto 50%; width: 118%; height: auto; max-width: none; transform: translate(-50%, -50%); }
     .board button:hover { transform: scale(1.05); }
     .board .swum { transform: scale(0.88); opacity: 0.55; }
     .board .no { animation: no 0.35s; }
@@ -200,7 +206,9 @@
       height: var(--cell);
       pointer-events: none;
       transition: transform 0.45s var(--ease);
+      animation: arrive 0.9s var(--ease) 0.7s backwards;
     }
+    .ring { position: absolute; z-index: 1; left: 0; top: 0; width: var(--cell); height: var(--cell); border: 3px solid #fff; border-radius: 50%; opacity: 0; pointer-events: none; }
     .swimmer img { position: absolute; left: -26%; top: -26%; width: 152%; height: auto; transition: rotate 0.3s var(--ease); animation: sway 2.6s ease-in-out infinite; }
     .swimmer b {
       position: absolute;
@@ -228,19 +236,31 @@
     .family { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .family li { display: grid; grid-template-rows: 92px auto; justify-items: center; align-items: end; gap: 8px; text-align: center; font-size: 0.95rem; line-height: 1.3; }
     .family li span { align-self: start; }
-    .family img { max-width: 92%; width: auto; max-height: 92px; height: auto; }
+    .family img {
+      max-width: 92%;
+      width: auto;
+      max-height: 92px;
+      height: auto;
+      transform-origin: 50% 100%;
+      transition: translate 0.35s var(--spring), rotate 0.35s var(--spring);
+      animation: breathe 3.4s ease-in-out calc(var(--i) * -1.1s) infinite;
+    }
+    .family li:hover img { translate: 0 -10px; rotate: -5deg; }
+    .places .seen .family img { animation: pop 0.6s var(--spring) calc(var(--i) * 110ms + 0.35s) backwards, breathe 3.4s ease-in-out calc(var(--i) * 110ms + 0.95s) infinite; }
 
-    #roadsong { padding-top: 0; padding-left: 0; padding-right: 0; background: var(--dusk); }
-    .evening { width: 100%; height: clamp(300px, 56vw, 86vh); object-fit: cover; object-position: 50% 100%; }
-    #roadsong .about-game { padding: clamp(48px, 6vw, 76px) var(--edge) 0; }
+    #roadsong { background: linear-gradient(var(--heather), var(--night)); }
+    .view { position: relative; margin-top: 60px; border-radius: 22px; overflow: hidden; }
+    .view img { width: 100%; height: auto; }
+    /* Falls the way the rain in the picture leans. */
+    .rain {
+      position: absolute;
+      inset: -480px -20% -20%;
+      rotate: -14deg;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='480' stroke='%23fff' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath opacity='.3' d='M31 40v62M118 210v48M196 12v70M262 330v56M344 128v66M398 402v44'/%3E%3Cpath opacity='.17' d='M74 352v40M152 118v34M228 236v44M306 34v36M372 268v40M12 236v36'/%3E%3C/svg%3E");
+      animation: fall 1.3s linear infinite;
+    }
 
-    /* ---------- Studio, contact ---------- */
-    #about { padding: clamp(72px, 10vw, 132px) var(--edge) 0; }
-    #about > p { max-width: 38em; margin-top: 22px; font-size: 1.15rem; color: #d5dbe8; }
-    .promises { margin-top: 56px; }
-    .promises li { display: grid; grid-template-columns: 5fr 7fr; gap: 6px 64px; align-items: baseline; padding: 26px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-    .promises h3 { font-size: 1.7rem; font-weight: 700; }
-    .promises p { max-width: 38em; color: #d5dbe8; }
+    /* ---------- Contact ---------- */
     #contact { padding: clamp(72px, 9vw, 116px) var(--edge); }
     #contact p { max-width: 34em; margin: 16px 0 26px; color: #d5dbe8; }
 
@@ -250,6 +270,28 @@
     footer ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
     footer li a { display: block; padding: 6px 0; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, 0.35); }
     footer a:hover { color: #fff; }
+
+    /* ---------- Motion ---------- */
+    .hello > * { animation: rise 0.8s var(--ease) backwards; }
+    .hello > :nth-child(2) { animation-delay: 0.1s; }
+    .hello > :nth-child(3) { animation-delay: 0.2s; }
+    /* The script marks what is still below the screen, so nothing stays hidden without it. */
+    .later { opacity: 0; }
+    .later.seen { opacity: 1; animation: rise 0.8s var(--ease) calc(var(--i, 0) * 0.12s) backwards; }
+    .view.seen img { animation: settle 1.8s var(--ease); }
+    /* What moves without end rests while its section is out of sight. */
+    .away :is(.bay, .foam, .rain, .board img, .family img), .away .pond::before { animation-play-state: paused !important; }
+
+    @keyframes rise { from { opacity: 0; translate: 0 28px; } }
+    @keyframes pop { from { opacity: 0; scale: 0.4; } }
+    @keyframes arrive { from { opacity: 0; translate: -35% 0; } }
+    @keyframes settle { from { scale: 1.08; } }
+    @keyframes float { 0%, 100% { rotate: -3deg; translate: 0 -1.2%; } 50% { rotate: 3deg; translate: 0 1.2%; } }
+    @keyframes breathe { 50% { scale: 0.985 1.035; } }
+    @keyframes drift { 50% { transform: translate(1.8%, -1.6%) scale(1.03); } }
+    @keyframes lap { 50% { translate: var(--lap); } }
+    @keyframes ahead { 50% { transform: scale(1.045); } }
+    @keyframes fall { to { transform: translateY(480px); } }
 
     @media (max-width: 1140px) {
       header { gap: 18px; }
@@ -267,21 +309,23 @@
       .bay { position: static; width: 100%; height: min(62vw, 440px); margin-top: -8px; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
       .water { position: relative; margin-top: -34px; }
       .pond, .shore { width: 100%; }
-      .pond { clip-path: url(#flow-tall); background-size: auto 130%; }
-      .pond::before { content: none; }
+      .pond { clip-path: url(#flow-tall); }
+      .pond::before { background-size: auto 130%; }
+      .pond::after { content: none; }
       .shore .wide { display: none; }
       .shore .tall { display: block; }
+      .foam { --lap: 0 -6px; }
       .puzzle { --cell: min(22vw, 124px); position: relative; inset: auto; transform: none; margin: 0 auto; padding: 76px 0 52px; }
-      .about-game, .promises li { grid-template-columns: 1fr; }
+      .about-game { grid-template-columns: 1fr; }
       .places { grid-template-columns: 1fr; gap: 48px; max-width: 520px; margin-inline: auto; }
-      .evening { height: 92vw; max-height: 620px; object-position: 60% 100%; }
     }
     @media (max-width: 380px) {
       .brand { font-size: 1.1rem; gap: 9px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before { animation: none !important; transition: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .rain { display: none; }
     }
   </style>
 </head>
@@ -307,7 +351,6 @@
       <ul>
         <li><a href="#number-flow">Number Flow</a></li>
         <li><a href="#roadsong">Roadsong</a></li>
-        <li><a href="#about" data-i18n="nav_about">About us</a></li>
         <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
       </ul>
     </nav>
@@ -330,10 +373,8 @@
 
       <div class="water">
         <div class="pond"></div>
-        <svg class="shore" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
-          <g class="wide"><path class="foam" d="M.09 0C.01 .14 0 .3 .09 .46C.18 .62 .18 .8 .03 1" /><path class="line" d="M.09 0C.01 .14 0 .3 .09 .46C.18 .62 .18 .8 .03 1" /></g>
-          <g class="tall"><path class="foam" d="M0 .075C.2 .005 .38 0 .56 .035C.74 .07 .86 .06 1 .015" /><path class="line" d="M0 .075C.2 .005 .38 0 .56 .035C.74 .07 .86 .06 1 .015" /></g>
-        </svg>
+        <svg class="shore foam" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="wide" d="M.09 0C.01 .14 0 .3 .09 .46C.18 .62 .18 .8 .03 1" /><path class="tall" d="M0 .075C.2 .005 .38 0 .56 .035C.74 .07 .86 .06 1 .015" /></svg>
+        <svg class="shore line" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="wide" d="M.09 0C.01 .14 0 .3 .09 .46C.18 .62 .18 .8 .03 1" /><path class="tall" d="M0 .075C.2 .005 .38 0 .56 .035C.74 .07 .86 .06 1 .015" /></svg>
         <div class="puzzle">
           <h2 class="sign" data-i18n="puzzle_title">Reach the lotus with exactly 6</h2>
           <div class="board" id="board"></div>
@@ -389,7 +430,6 @@
     </section>
 
     <section class="game" id="roadsong">
-      <img class="evening" src="art/road-evening.webp" width="1600" height="1199" loading="lazy" alt="Roadsong: a truck full of flowers in the evening rain, past heather and Highland cows" data-i18n-alt="evening_alt" />
       <div class="about-game">
         <div>
           <h2>Roadsong</h2>
@@ -405,25 +445,10 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section id="about">
-      <h2 data-i18n="about_title">Games that fit into your day</h2>
-      <p data-i18n="about_lead">We make games for a bus ride, a lunch break or the last half hour before bed. Some evenings you want a view and your own music. Other times you want a small problem to solve. We're making a game for each.</p>
-      <ul class="promises">
-        <li>
-          <h3 data-i18n="promise_1_t">No ads</h3>
-          <p data-i18n="promise_1_d">There are none in Roadsong and none in the new Number Flow.</p>
-        </li>
-        <li>
-          <h3 data-i18n="promise_2_t">No surprises when you pay</h3>
-          <p data-i18n="promise_2_d">You choose what you want, see the price and pay once. No subscriptions, no random boxes.</p>
-        </li>
-        <li>
-          <h3 data-i18n="promise_3_t">Play when you feel like it</h3>
-          <p data-i18n="promise_3_d">No daily check-ins. At most one gentle reminder a day, and you can turn it off. Take a break for as long as you like and you won't lose anything.</p>
-        </li>
-      </ul>
+      <div class="view">
+        <img src="art/roadsong-heather.webp" srcset="art/roadsong-heather-small.webp 960w, art/roadsong-heather.webp 1919w" sizes="(max-width: 1288px) calc(100vw - 48px), 1240px" width="1919" height="1199" loading="lazy" alt="Roadsong: a pickup full of flowers drives through purple heather in the rain, past shaggy cattle" data-i18n-alt="road_alt" />
+        <div class="rain"></div>
+      </div>
     </section>
 
     <section id="contact">
@@ -455,7 +480,6 @@
         __title: "MindFlux Studio: calm games for your phone",
         __desc: "MindFlux Studio makes calm mobile games without ads: Roadsong, an endless relaxing drive, and Number Flow, a number puzzle with a koi, a penguin and seven more characters.",
         nav_label: "On this page",
-        nav_about: "About us",
         nav_contact: "Contact",
         hero_title: "Calm games for your phone",
         hero_desc: "Play for two minutes or for a whole evening. Take a drive with no destination, or lead a koi across a pond of numbers.",
@@ -482,62 +506,45 @@
         roadsong_d2: "Two journeys are free, with eleven regions from desert dunes to Ha Long Bay. Iceland, the Alps and Scotland are one-time purchases.",
         roadsong_note: "",
         roadsong_site: "Visit the Roadsong site",
-        evening_alt: "Roadsong: a truck full of flowers in the evening rain, past heather and Highland cows",
-        about_title: "Games that fit into your day",
-        about_lead: "We make games for a bus ride, a lunch break or the last half hour before bed. Some evenings you want a view and your own music. Other times you want a small problem to solve. We're making a game for each.",
-        promise_1_t: "No ads",
-        promise_1_d: "There are none in Roadsong and none in the new Number Flow.",
-        promise_2_t: "No surprises when you pay",
-        promise_2_d: "You choose what you want, see the price and pay once. No subscriptions, no random boxes.",
-        promise_3_t: "Play when you feel like it",
-        promise_3_d: "No daily check-ins. At most one gentle reminder a day, and you can turn it off. Take a break for as long as you like and you won't lose anything.",
+        road_alt: "Roadsong: a pickup full of flowers drives through purple heather in the rain, past shaggy cattle",
         contact_title: "Write to us",
         contact_desc: "Found a bug, have an idea, or want to write about one of our games? Send us an email.",
         footer_privacy: "Privacy Policy",
         footer_terms: "Terms of Service"
       },
       vi: {
-        __title: "MindFlux Studio | Game nhẹ nhàng trên điện thoại",
-        __desc: "MindFlux Studio làm game di động nhẹ nhàng, không quảng cáo: Roadsong, game lái xe ngắm cảnh, và Number Flow, game giải đố tính nhẩm với cá koi, chim cánh cụt và bảy nhân vật khác.",
+        __title: "MindFlux Studio: những tựa game để bạn thư giãn",
+        __desc: "MindFlux Studio làm game thư giãn cho điện thoại, không quảng cáo: Roadsong để lái xe ngắm cảnh, Number Flow để giải đố tính nhẩm cùng cá koi, chim cánh cụt và nhiều nhân vật khác.",
         nav_label: "Trong trang này",
-        nav_about: "Về chúng tôi",
         nav_contact: "Liên hệ",
-        hero_title: "Những tựa game nhẹ nhàng cho lúc rảnh rỗi",
-        hero_desc: "Lái xe ngắm cảnh, chẳng cần biết sẽ đi đâu. Hoặc dẫn cá koi qua ao sen, vừa đi vừa tính nhẩm. Rảnh vài phút hay rảnh cả tối đều chơi được.",
+        hero_title: "Những tựa game để bạn thư giãn",
+        hero_desc: "Lái xe đi ngắm cảnh, hoặc cùng chú cá koi giải vài câu đố tính nhẩm. Tranh thủ vài phút nghỉ trưa hay thong thả cả buổi tối, lúc nào chơi cũng được.",
         hero_cta: "Xem Roadsong trên Google Play",
-        bay_alt: "Roadsong: ô tô chạy trên đường ven biển, thuyền buồm đỏ trong vịnh",
-        puzzle_title: "Tới bông sen với đúng số 6",
-        puzzle_start: "Chạm vào chiếc lá cạnh cá koi.",
-        puzzle_far: "Cá koi chỉ bơi sang lá ngay bên cạnh, không bơi chéo.",
-        puzzle_uneven: "{v} không chia hết cho {k}.",
-        puzzle_wrong: "Bông sen chỉ nở với số 6, bạn đang có {v}. Chạm vào lá đã qua để quay lại.",
-        puzzle_won: "Đúng số 6 rồi! Chạm vào bông sen để chơi lại.",
+        bay_alt: "Roadsong: chiếc xe chạy trên con đường ven vịnh, ngoài xa là những con thuyền buồm đỏ",
+        puzzle_title: "Có đúng số 6, sen mới nở",
+        puzzle_start: "Chạm vào chiếc lá bên cạnh để cá bơi sang.",
+        puzzle_far: "Cá chỉ bơi được sang chiếc lá ngay bên cạnh thôi.",
+        puzzle_uneven: "{v} không chia hết cho {k}, bạn thử lối khác nhé.",
+        puzzle_wrong: "Bạn đang có {v}, chưa phải số 6. Chạm vào lá đã đi qua để lùi lại.",
+        puzzle_won: "Đúng số 6, sen nở rồi! Chạm vào bông sen để chơi lại.",
         puzzle_lotus: "Bông sen, cần đúng số 6",
-        puzzle_origin: "Điểm xuất phát, số 7",
-        numberflow_state: NUMBER_FLOW_IS_OUT ? "Đã có trên Android" : "Bản mới sắp ra mắt trên Android",
-        numberflow_d: "Mỗi ô trên đường là một phép tính: +3, −2, ×2, ÷3. Bạn dẫn một con vật nhỏ đi qua từng ô, con số của nó thay đổi theo, và phải về đích với đúng con số yêu cầu.",
-        numberflow_d2: "Thích thong thả thì chơi Rong ruổi, thích gay cấn thì vào Bứt tốc, còn Tìm đường là giải từng bảng một. Mỗi ngày còn có câu đố mới, ai cũng giải chung một đề. Bạn tự đặt số nhỏ nhất và số lớn nhất, nên dễ hay khó là tuỳ bạn.",
-        numberflow_note: NUMBER_FLOW_IS_OUT ? "Game hiện chưa phát hành tại Việt Nam." : "",
+        puzzle_origin: "Chỗ xuất phát, số 7",
+        numberflow_state: NUMBER_FLOW_IS_OUT ? "Đã có trên Google Play" : "Bản mới sắp có trên Google Play",
+        numberflow_d: "Mỗi ô là một phép tính nhỏ: +3, −2, ×2 hay ÷3. Bạn dẫn nhân vật đi qua từng ô, vừa đi vừa nhẩm, sao cho đến đích thì vừa đúng con số cần tìm.",
+        numberflow_d2: "Muốn thong thả thì chơi Rong ruổi, thích hồi hộp thì chọn Bứt tốc. Ai mê giải đố đã có Tìm đường, còn mục Mỗi ngày luôn có câu đố mới, cả thế giới cùng giải chung một đề. Khoảng số do bạn tự chọn: bé mới tập tính có thể bắt đầu từ 0 đến 10, người lớn muốn thử sức thì lên tới 999.",
+        numberflow_note: NUMBER_FLOW_IS_OUT ? "Hiện game chưa phát hành tại Việt Nam." : "",
         pond: "Ao sen", koi: "Cá koi", duckling: "Vịt con", frog: "Ếch xanh",
         space: "Vũ trụ", alien: "Người ngoài hành tinh", robot: "Rô-bốt dây cót", bunny: "Thỏ Ngọc",
         ice: "Mặt băng", penguin: "Chim cánh cụt", seal: "Hải cẩu con", bear: "Gấu trắng con",
         store: "Xem trên Google Play",
-        roadsong_state: "Đã có trên Android",
-        roadsong_d: "Cứ lên xe là đi, không cần đích đến. Xe tự chạy, bạn chỉ việc nghiêng máy hoặc chạm màn hình để đánh lái, rồi thong thả ngắm trời chuyển từ bình minh sang đêm đầy sao. Không thắng thua, không tính giờ, không quảng cáo.",
-        roadsong_d2: "Có sẵn hai hành trình miễn phí với 11 vùng, trong đó có Hà Giang, vịnh Hạ Long và đèo Hải Vân. Muốn đi xa hơn thì có Iceland, dãy Alps và Scotland, mỗi hành trình chỉ cần mua một lần.",
-        roadsong_note: "Game hiện chưa phát hành tại Việt Nam.",
-        roadsong_site: "Trang web Roadsong",
-        evening_alt: "Roadsong: xe tải chở đầy hoa trong mưa chiều, hai bên là hoa thạch nam và bò cao nguyên",
-        about_title: "Mở ra là chơi, bận thì cất đi",
-        about_lead: "MindFlux Studio làm game cho những lúc rảnh trong ngày: ngồi xe buýt, nghỉ trưa, hay nằm nghỉ trước khi ngủ. Hôm nào muốn thả lỏng thì lái xe ngắm cảnh, bật bản nhạc mình thích. Hôm nào muốn động não một chút thì giải vài câu đố.",
-        promise_1_t: "Không quảng cáo",
-        promise_1_d: "Roadsong không có quảng cáo. Number Flow bản mới cũng vậy.",
-        promise_2_t: "Mua bán rõ ràng",
-        promise_2_d: "Thích món nào thì mua món đó, giá ghi sẵn, trả tiền một lần. Không thu phí hằng tháng, không bán hộp quà ngẫu nhiên.",
-        promise_3_t: "Chơi lúc nào tuỳ bạn",
-        promise_3_d: "Không bắt điểm danh. Mỗi ngày nhắc nhẹ nhiều nhất một lần, không thích thì tắt đi. Nghỉ bao lâu cũng không mất gì.",
-        contact_title: "Liên hệ",
-        contact_desc: "Bạn gặp lỗi, muốn góp ý, hay cần thông tin để viết bài về game? Cứ gửi email cho chúng tôi.",
+        roadsong_state: "Đã có trên Google Play",
+        roadsong_d: "Không cần đích đến, không thắng thua, không bấm giờ và cũng không có quảng cáo. Xe cứ thế bon bon trên đường, bạn chỉ cần nghiêng máy hoặc chạm nhẹ để lái, rồi ngắm trời từ lúc hửng sáng, ngả chiều cho đến khi đầy sao.",
+        roadsong_d2: "Có sẵn hai hành trình miễn phí qua 11 vùng, trong đó có Hà Giang, vịnh Hạ Long và đèo Hải Vân. Khi muốn đi xa hơn, bạn có thể mua thêm Iceland, dãy Alps hoặc Scotland. Mỗi nơi chỉ trả tiền một lần.",
+        roadsong_note: "Hiện game chưa phát hành tại Việt Nam.",
+        roadsong_site: "Ghé trang của Roadsong",
+        road_alt: "Roadsong: chiếc xe bán tải chở đầy hoa chạy trong mưa giữa đồng hoa tím, ven đường có mấy chú bò lông xù",
+        contact_title: "Liên hệ với chúng tôi",
+        contact_desc: "Bạn gặp lỗi, có ý tưởng muốn góp hay muốn viết bài về game? Gửi email cho chúng tôi nhé.",
         footer_privacy: "Chính sách bảo mật",
         footer_terms: "Điều khoản dịch vụ"
       }
@@ -560,6 +567,7 @@
     const cells = LEAVES.map((leaf, cell) => {
       const button = document.createElement('button');
       button.type = 'button';
+      button.style.setProperty('--i', cell);
       const kind = cell === LOTUS.cell ? 'lotus' : KINDS[leaf[0]];
       if (kind) {
         button.className = kind;
@@ -573,7 +581,23 @@
     const swimmer = document.createElement('div');
     swimmer.className = 'swimmer';
     swimmer.innerHTML = '<img src="art/koi.webp" alt="" width="420" height="420" /><b></b>';
-    board.append(swimmer);
+    const ring = document.createElement('div');
+    ring.className = 'ring';
+    board.append(ring, swimmer);
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+    /** Rings on the water where the koi arrives. More of them, and a bloom, when the lotus opens. */
+    function splash() {
+      if (still.matches) return;
+      const at = swimmer.style.transform;
+      ring.animate(
+        [{ transform: `${at} scale(0.5)`, opacity: 0.8 }, { transform: `${at} scale(1.7)`, opacity: 0 }],
+        { duration: won() ? 1100 : 800, delay: 200, iterations: won() ? 3 : 1, easing: 'ease-out' }
+      );
+      swimmer.querySelector('b').animate([{ scale: 1 }, { scale: 1.35 }, { scale: 1 }], { duration: 400, delay: 200, easing: 'ease-out' });
+      if (won()) cells[LOTUS.cell].querySelector('img').animate([{ scale: 0.6 }, { scale: 1.12 }, { scale: 1 }], { duration: 700, easing: 'ease-out' });
+    }
 
     function after(value, leaf) {
       const by = Number(leaf.slice(1));
@@ -603,6 +627,7 @@
 
     function step(cell) {
       const back = way.findIndex((stop) => stop.cell === cell);
+      const before = way[way.length - 1];
       if (won()) {
         way = [FROM];
         turn = 0;
@@ -620,6 +645,7 @@
         }
       }
       show();
+      if (way[way.length - 1] !== before) splash();
     }
 
     const signed = (value) => String(value).replace('-', '−');
@@ -667,6 +693,27 @@
     let chosen = null;
     try { chosen = localStorage.getItem('mf-lang'); } catch { /* private window */ }
     speak(chosen in WORDS ? chosen : navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en');
+
+    // ---------- Motion: things arrive as they are scrolled to, and rest when out of sight ----------
+    document.querySelectorAll('.family img').forEach((pet, i) => pet.style.setProperty('--i', i % 3));
+    if (!still.matches) {
+      const arrivals = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          target.classList.add('seen');
+          arrivals.unobserve(target);
+        }
+      }, { rootMargin: '0px 0px -12% 0px' });
+      for (const el of document.querySelectorAll('.about-game > div, .places > li, .view, #contact')) {
+        if (el.matches('.places > li, .about-game > div')) el.style.setProperty('--i', [...el.parentNode.children].indexOf(el));
+        el.classList.add('later');
+        arrivals.observe(el);
+      }
+      const sections = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) target.classList.toggle('away', !isIntersecting);
+      });
+      for (const el of document.querySelectorAll('.hero, .game')) sections.observe(el);
+    }
 
     document.getElementById('numberflow-store').hidden = !NUMBER_FLOW_IS_OUT;
     document.getElementById('year').textContent = new Date().getFullYear();
